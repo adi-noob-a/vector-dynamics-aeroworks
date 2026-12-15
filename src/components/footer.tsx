@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Logo } from "./logo";
+import { bg } from "@/lib/products";
 import { addressLines, company } from "@/lib/site";
 
 const groups = [
@@ -31,16 +33,20 @@ const groups = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.06] bg-graphite/40">
+    <footer className="relative overflow-hidden border-t border-white/[0.06] bg-navy">
+      <Image src={bg.titanium.src} alt="" fill sizes="100vw" className="pointer-events-none object-cover opacity-30" />
+      <div className="relative">
       <div className="container-x grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-3">
-          <Logo />
+          <Logo size="brand" className="!h-24" />
           <p className="mt-6 max-w-xs text-sm leading-relaxed text-muted">
             Indian aerospace propulsion: mini jet engines and engine control systems for unmanned flight.
           </p>
-          <p className="mt-6 font-mono text-[0.7rem] tracking-[0.18em] text-titanium/80 uppercase">
-            {company.philosophy.join(" ")}
-          </p>
+          <ul className="mt-6 space-y-1 font-mono text-[0.7rem] tracking-[0.14em] text-titanium/80 uppercase">
+            {company.philosophy.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
         </div>
 
         {groups.map((g) => (
@@ -86,8 +92,9 @@ export function Footer() {
       <div className="border-t border-white/[0.06]">
         <div className="container-x flex flex-col gap-3 py-6 text-xs text-muted md:flex-row md:items-center md:justify-between">
           <p>© 2026 {company.legalName}. Registered in India.</p>
-          <p>All engine programmes shown are in prototype development. Not available as production units.</p>
+          <p>All engine programmes are prototypes in development. All imagery is illustrative.</p>
         </div>
+      </div>
       </div>
     </footer>
   );

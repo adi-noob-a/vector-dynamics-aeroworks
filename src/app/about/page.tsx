@@ -1,5 +1,9 @@
 import { pageMetadata } from "@/lib/metadata";
+import { LogoStacked } from "@/components/logo";
 import { Reveal } from "@/components/reveal";
+import Image from "next/image";
+import { Caption } from "@/components/product-media";
+import { siteImages } from "@/lib/products";
 import { CtaBand, PageHero, SectionHeading } from "@/components/ui";
 
 export const metadata = pageMetadata({
@@ -21,7 +25,11 @@ export default function AboutPage() {
         eyebrow="About us"
         title="An Indian aerospace company, starting with propulsion."
         lead="Vector Dynamics Aeroworks Private Limited is a newly registered, independently funded company based in Ranchi, Jharkhand. We are developing mini jet engines and engine control units, and our engines are currently at the prototype stage."
-      />
+      >
+        <div className="mt-12">
+          <LogoStacked />
+        </div>
+      </PageHero>
       <section className="container-x grid gap-12 py-24 lg:grid-cols-12">
         <Reveal className="lg:col-span-4"><p className="eyebrow">Why we exist</p></Reveal>
         <Reveal className="space-y-6 text-lg leading-relaxed text-titanium lg:col-span-8">
@@ -37,10 +45,15 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="container-x grid gap-12 py-24 lg:grid-cols-12">
-        <div className="lg:col-span-4"><p className="eyebrow">The long view</p></div>
-        <div className="space-y-6 text-lg leading-relaxed text-titanium lg:col-span-8">
-          <p>Engines come first. Over time we aim to offer integrated propulsion systems and, in the long term, complete Indian-made drones. This is our ambition, not a claim about where we are today.</p>
+      <section className="relative isolate overflow-hidden">
+        <Image src={siteImages.visionSky.src} alt="" fill sizes="100vw" className="-z-10 object-cover object-right opacity-70" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(5,11,22,0.95),rgba(5,11,22,0.7)_60%,rgba(5,11,22,0.45))]" aria-hidden="true" />
+        <div className="container-x grid gap-12 py-24 lg:grid-cols-12">
+          <div className="lg:col-span-4"><p className="eyebrow">The long view</p></div>
+          <div className="space-y-6 text-lg leading-relaxed text-titanium lg:col-span-8">
+            <p>Engines come first. Over time we aim to offer integrated propulsion systems and, in the long term, complete Indian-made drones. This is our ambition, not a claim about where we are today.</p>
+            <Caption>{siteImages.visionSky.caption}</Caption>
+          </div>
         </div>
       </section>
       <section className="border-t border-white/[0.06] bg-graphite/50">

@@ -143,7 +143,7 @@ export function ContactForm({
         <p id="form-note" className="text-xs leading-relaxed text-muted">
           Fields marked * are required. See our <a href="/privacy" className="underline underline-offset-4 hover:text-silver">privacy policy</a>.
         </p>
-        <button type="submit" disabled={status.kind === "sending"} className="inline-flex items-center justify-center bg-silver px-8 py-3.5 text-sm font-semibold text-midnight transition-colors hover:bg-white disabled:opacity-60">
+        <button type="submit" disabled={status.kind === "sending"} className="inline-flex items-center justify-center rounded bg-blue-deep px-8 py-3.5 text-sm font-medium text-white transition-colors hover:bg-blue disabled:opacity-60">
           {status.kind === "sending" ? "Sending..." : "Send enquiry"}
         </button>
       </div>

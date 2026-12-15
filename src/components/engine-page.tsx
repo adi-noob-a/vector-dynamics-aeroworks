@@ -38,7 +38,7 @@ export function EnginePage({ engine }: { engine: Engine }) {
             </div>
           </div>
           <div className="lg:col-span-7">
-            <ProductMedia engine={engine} priority />
+            <ProductMedia engine={engine} />
           </div>
         </div>
       </section>

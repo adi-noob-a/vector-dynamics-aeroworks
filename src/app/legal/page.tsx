@@ -29,7 +29,7 @@ export default function LegalPage() {
         </section>
         <section>
           <h2>Imagery</h2>
-          <p>Graphics labelled &ldquo;Illustrative concept&rdquo; are generic explanatory drawings, not photographs or CAD renders of our products. Where real imagery is shown, it is labelled as either a &ldquo;CAD render&rdquo; (a digital design model) or a &ldquo;Prototype photograph&rdquo; (development hardware).</p>
+          <p>All imagery on this website is illustrative. Images captioned &ldquo;Illustrative concept — not the actual product&rdquo;, &ldquo;Illustrative imagery&rdquo; and the illustrative schematics are not photographs or CAD renders of our products, and do not depict our facilities. When real imagery is published, it will be labelled as either a &ldquo;CAD render&rdquo; (a digital design model) or a &ldquo;Photograph of prototype&rdquo; (development hardware).</p>
         </section>
         <section>
           <h2>Intellectual property</h2>

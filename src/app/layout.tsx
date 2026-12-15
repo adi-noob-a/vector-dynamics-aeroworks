@@ -1,19 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { company, siteUrl } from "@/lib/site";
 
-const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", axes: ["wdth"], display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jbmono", weight: ["400", "500"], display: "swap" });
+const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 const description =
   "Vector Dynamics Aeroworks is an Indian aerospace propulsion company developing mini jet engines (AS-100, 1,000 N class; AS-20, 190 N class) and engine control units for unmanned aircraft.";
 
 export const viewport: Viewport = {
-  themeColor: "#060a13",
+  themeColor: "#050B16",
   colorScheme: "dark",
 };
 
@@ -43,10 +42,16 @@ export const metadata: Metadata = {
     url: "/",
     title: "Vector Dynamics Aeroworks | Indian Drone Propulsion & Engine Control",
     description,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Vector Dynamics Aeroworks" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Vector Dynamics Aeroworks — Indian aerospace propulsion" }],
   },
-  twitter: { card: "summary_large_image", images: ["/og.png"] },
+  twitter: { card: "summary_large_image", images: [{ url: "/og-image.png", alt: "Vector Dynamics Aeroworks — Indian aerospace propulsion" }] },
   robots: { index: true, follow: true },
+  icons: {
+    icon: [
+      { url: "/brand/favicon.svg", type: "image/svg+xml" },
+      { url: "/brand/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+  },
 };
 
 const jsonLd = {
@@ -55,7 +60,7 @@ const jsonLd = {
   name: company.legalName,
   alternateName: company.name,
   url: siteUrl,
-  logo: siteUrl + "/brand/vda-mark-512.png",
+  logo: siteUrl + "/brand/icon-512.png",
   email: company.email,
   telephone: "+91-9835680146",
   description,
@@ -78,7 +83,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={archivo.variable + " " + inter.variable + " " + mono.variable}>
+    <html lang="en-IN" className={sans.variable + " " + mono.variable}>
       <body className="flex min-h-dvh flex-col">
         <a href="#main" className="skip-link">
           Skip to content

@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import { Reveal } from "@/components/reveal";
-import { EngineSchematic } from "@/components/engine-schematic";
-import { MediaBadge } from "@/components/product-media";
+import { Figure } from "@/components/product-media";
+import { siteImages } from "@/lib/products";
 import { CtaBand, PageHero, SectionHeading } from "@/components/ui";
 
 export const metadata = pageMetadata({
@@ -28,15 +28,7 @@ export default function EngineeringPage() {
         lead="Compact jet engines leave little room for error. Our work combines gas turbine design with the control electronics that run the engine, developed as one system."
       />
       <section className="container-x py-20">
-        <figure>
-          <div className="border border-white/[0.08] bg-gradient-to-b from-navy-2 to-midnight p-6 grid-bg md:p-12">
-            <EngineSchematic idPrefix="eng-page" className="w-full" />
-          </div>
-          <figcaption className="mt-4 flex flex-col gap-3 text-xs text-muted sm:flex-row sm:items-center">
-            <MediaBadge>Illustrative concept</MediaBadge>
-            <span>Generic mini jet engine layout for explanation only. Not a photograph or CAD render of our products.</span>
-          </figcaption>
-        </figure>
+        <Figure image={siteImages.engineSchematic} scrollOnMobile />
       </section>
       <section className="container-x pb-24">
         <SectionHeading eyebrow="Disciplines" title="What our engine programmes draw on." />
@@ -52,7 +44,13 @@ export default function EngineeringPage() {
           ))}
         </div>
       </section>
-      <section className="border-y border-white/[0.06] bg-graphite/50">
+      <section className="border-y border-white/[0.06] bg-navy">
+        <div className="container-x grid gap-6 py-20 md:grid-cols-2">
+          <Figure image={siteImages.machining} aspect="aspect-[16/9]" sizes="(min-width: 768px) 560px, 100vw" />
+          <Figure image={siteImages.airflow} aspect="aspect-[16/9]" sizes="(min-width: 768px) 560px, 100vw" />
+        </div>
+      </section>
+      <section className="border-b border-white/[0.06]">
         <div className="container-x grid gap-12 py-24 lg:grid-cols-2">
           <SectionHeading eyebrow="Our data policy" title="Why there is no spec sheet here yet." />
           <div className="space-y-6 text-lg leading-relaxed text-titanium">

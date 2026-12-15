@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -13,11 +14,11 @@ export function ButtonLink({
   className?: string;
 }) {
   const base =
-    "group inline-flex items-center justify-center gap-3 px-6 py-3.5 text-sm font-semibold tracking-wide transition-all duration-300 ";
+    "group inline-flex items-center justify-center gap-3 rounded px-6 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 ";
   const styles =
     variant === "primary"
-      ? "bg-silver text-midnight hover:bg-white"
-      : "border border-white/20 text-silver hover:border-electric hover:bg-electric/10";
+      ? "bg-blue-deep text-white hover:bg-blue"
+      : "border border-[rgba(201,209,218,0.28)] text-titanium hover:border-blue hover:text-titanium-light";
   return (
     <Link href={href} className={base + styles + " " + className}>
       {children}
@@ -66,20 +67,48 @@ export function PageHero({
   title,
   lead,
   children,
+  background = "grid",
 }: {
   eyebrow: string;
   title: ReactNode;
   lead?: ReactNode;
   children?: ReactNode;
+  background?: "grid" | "hero" | "titanium";
 }) {
   return (
     <section className="relative overflow-hidden border-b border-white/[0.06]">
-      <div className="absolute inset-0 grid-bg opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden="true" />
-      <div
-        className="absolute -top-40 right-[-10%] h-[36rem] w-[36rem] rounded-full bg-electric/10 blur-[120px]"
-        aria-hidden="true"
-      />
+      {background === "hero" ? (
+        <>
+          <Image
+            src="/images/hero-bg.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-right opacity-70"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(5,11,22,0.96)_0%,rgba(5,11,22,0.85)_45%,rgba(5,11,22,0.35)_100%)]" aria-hidden="true" />
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-midnight to-transparent" aria-hidden="true" />
+        </>
+      ) : background === "titanium" ? (
+        <>
+          <Image src="/images/bg-titanium.webp" alt="" fill sizes="100vw" className="object-cover opacity-40" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(5,11,22,0.92),rgba(5,11,22,0.6))]" aria-hidden="true" />
+        </>
+      ) : (
+        <>
+          <div className="absolute inset-0 grid-bg opacity-80 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden="true" />
+          <div
+            className="absolute -top-40 right-[-10%] h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,#16315F_0%,transparent_70%)] opacity-60"
+            aria-hidden="true"
+          />
+        </>
+      )}
       <div className="container-x relative pt-20 pb-16 md:pt-28 md:pb-24">
+        {background === "hero" ? (
+          <p className="absolute right-[clamp(1.25rem,4vw,3rem)] bottom-4 font-mono text-[0.68rem] tracking-[0.08em] text-steel">
+            Illustrative imagery
+          </p>
+        ) : null}
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="display mt-6 max-w-4xl text-4xl leading-[1.05] font-medium md:text-6xl">{title}</h1>
         {lead ? <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">{lead}</p> : null}
@@ -89,13 +118,10 @@ export function PageHero({
   );
 }
 
-export function StatusPill({ children = "Prototype development" }: { children?: ReactNode }) {
+export function StatusPill({ children = "Prototype · In development" }: { children?: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 border border-amber-300/30 bg-amber-300/[0.07] px-3 py-1.5 font-mono text-[0.68rem] tracking-[0.14em] text-amber-200 uppercase">
-      <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-300 opacity-60 motion-reduce:animate-none" />
-        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-amber-300" />
-      </span>
+    <span className="inline-flex items-center gap-2 border border-[rgba(201,209,218,0.28)] px-2.5 py-1 font-mono text-[0.68rem] font-medium tracking-[0.14em] text-steel uppercase">
+      <span className="h-1.5 w-1.5 bg-blue" aria-hidden="true" />
       {children}
     </span>
   );
@@ -123,11 +149,8 @@ export function CtaBand({
 }) {
   return (
     <section className="relative overflow-hidden border-t border-white/[0.06] bg-navy">
-      <div className="absolute inset-0 grid-bg opacity-50" aria-hidden="true" />
-      <div
-        className="absolute bottom-[-20rem] left-1/2 h-[32rem] w-[60rem] -translate-x-1/2 rounded-full bg-electric/15 blur-[140px]"
-        aria-hidden="true"
-      />
+      <Image src="/images/bg-titanium.webp" alt="" fill sizes="100vw" className="object-cover opacity-35" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(5,11,22,0.85),rgba(5,11,22,0.55))]" aria-hidden="true" />
       <div className="container-x relative flex flex-col gap-10 py-20 md:flex-row md:items-end md:justify-between md:py-28">
         <div className="max-w-2xl">
           <p className="eyebrow">Enquiries</p>

@@ -33,7 +33,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-midnight/80 backdrop-blur-xl">
-      <div className="container-x flex h-[4.5rem] items-center justify-between">
+      <div className="container-x flex h-[4.75rem] items-center lg:h-[5.25rem] justify-between">
         <Link href="/" aria-label="Vector Dynamics Aeroworks home" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
@@ -90,7 +90,7 @@ export function Header() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="fixed inset-x-0 top-[4.5rem] bottom-0 z-40 overflow-y-auto border-t border-white/[0.06] bg-midnight lg:hidden"
+        className="fixed inset-x-0 top-[4.75rem] h-[calc(100dvh-4.75rem)] z-40 overflow-y-auto border-t border-white/[0.06] bg-midnight lg:hidden"
       >
         <nav aria-label="Mobile" className="container-x flex flex-col py-6">
           {[...nav, { href: "/contact", label: "Contact" }].map((item) => (
@@ -110,7 +110,7 @@ export function Header() {
           <Link
             href="/contact"
             onClick={() => setOpen(false)}
-            className="mt-8 bg-silver px-5 py-4 text-center text-sm font-semibold text-midnight"
+            className="mt-8 rounded bg-blue-deep px-5 py-4 text-center text-sm font-semibold text-white hover:bg-blue"
           >
             Make an enquiry
           </Link>

@@ -20,13 +20,13 @@ export function pageMetadata({
       url: path,
       title: title + " | Vector Dynamics Aeroworks",
       description,
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: "Vector Dynamics Aeroworks" }],
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Vector Dynamics Aeroworks — Indian aerospace propulsion" }],
     },
     twitter: {
       card: "summary_large_image",
       title: title + " | Vector Dynamics Aeroworks",
       description,
-      images: ["/og.png"],
+      images: [{ url: "/og-image.png", alt: "Vector Dynamics Aeroworks — Indian aerospace propulsion" }],
     },
   };
 }

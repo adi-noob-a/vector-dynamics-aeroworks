@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import { engines } from "@/lib/products";
-import { EngineSchematic } from "@/components/engine-schematic";
-import { MediaBadge } from "@/components/product-media";
+import { ProductMedia } from "@/components/product-media";
 import { Reveal } from "@/components/reveal";
 import { Arrow, CtaBand, PageHero, SectionHeading, StatusPill } from "@/components/ui";
 
@@ -16,6 +15,7 @@ export default function EnginesPage() {
   return (
     <>
       <PageHero
+        background="hero"
         eyebrow="Engines"
         title="Mini jet engines for unmanned flight."
         lead="Two development programmes covering different thrust classes. Both are in prototype development. Specifications are published only after they are validated."
@@ -31,9 +31,8 @@ export default function EnginesPage() {
                 <p className="mt-6 max-w-md text-muted">{e.summary}</p>
                 <span className="mt-auto inline-flex items-center gap-2 pt-10 text-sm font-medium text-silver">View {e.name} <Arrow /></span>
               </div>
-              <div className="flex flex-col justify-center gap-4 border-t border-white/[0.06] p-6 grid-bg lg:border-t-0 lg:border-l">
-                <EngineSchematic variant={e.slug} idPrefix={"eng-" + e.slug} labels={false} className="w-full" />
-                <MediaBadge>Illustrative concept · not the actual product</MediaBadge>
+              <div className="flex flex-col justify-center border-t border-white/[0.06] p-6 lg:border-t-0 lg:border-l">
+                <ProductMedia engine={e} sizes="(min-width: 1024px) 540px, 100vw" />
               </div>
             </Link>
           </Reveal>

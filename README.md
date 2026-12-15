@@ -38,9 +38,11 @@ Everything brand-related is in one place each:
 
 - **Colours and fonts**: `src/app/globals.css` (`@theme` tokens such as `--color-midnight` and `--color-electric`) and `src/app/layout.tsx` (next/font).
 - **Logo in the UI**: `src/components/logo.tsx` (`LogoMark` and `Logo`). Replace the SVG paths, or render `/brand/<file>.svg` with `next/image`.
-- **Logo files**: `public/brand/` (`vda-mark.svg`, `vda-logo-horizontal.svg`, `vda-logo-horizontal.png`, `vda-mark-512.png` used by the JSON-LD logo).
+- **Logo**: the primary lockup is the **stacked** logo (`public/brand/logo-stacked.svg`), used in the header, footer, About, 404 and OG image. Horizontal and mark variants (including one-colour and on-light versions) are also in `public/brand/`. The mark alone is used for favicons and icons.
 - **Favicon**: `src/app/icon.svg`. You can also add `src/app/apple-icon.png` (180×180).
-- **Social image**: `public/og.png` (1200×630).
+- **Social image**: `public/og-image.png` (1200×630, stacked lockup).
+- **Icons**: `src/app/icon.svg`, `src/app/apple-icon.png`, `public/brand/favicon-32.png`, icon-192/512.png, icon-maskable-512.png, and the manifest at `src/app/manifest.ts`.
+- **Site imagery**: `public/images/`, referenced from the registries in `src/lib/products.ts` (`engines[].media`, `siteImages`).
 
 ## Product imagery (CAD renders and prototype photos)
 
@@ -55,7 +57,7 @@ To add real imagery:
    ```
 3. `kind` sets the caption automatically:
    - `"cad-render"` → **CAD render**: "Digital design model. Not a photograph of physical hardware."
-   - `"prototype-photo"` → **Prototype photograph**: "Development hardware. Not representative of a production unit."
+   - `"prototype-photo"` → **Photograph of prototype**: "Development hardware. Not representative of a production unit."
 
 ## Content rules
 

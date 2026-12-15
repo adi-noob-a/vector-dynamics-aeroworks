@@ -1,8 +1,10 @@
-export type MediaKind = "cad-render" | "prototype-photo";
+export type MediaKind = "illustrative" | "cad-render" | "prototype-photo";
 
 /**
- * Real product imagery. Leave as null until approved files exist.
- * Drop files into /public/products/<slug>/ and fill in the entry - see README.
+ * Product imagery registry. Every product currently points at a brand-kit
+ * illustrative visual (kind: "illustrative"). When real CAD renders or prototype
+ * photographs arrive, replace src/alt and set kind to "cad-render" or
+ * "prototype-photo" - the caption changes automatically. See README.
  */
 export type ProductMedia = {
   src: string;
@@ -13,12 +15,16 @@ export type ProductMedia = {
 };
 
 export const mediaCaptions: Record<MediaKind, { label: string; note: string }> = {
+  illustrative: {
+    label: "Illustrative concept",
+    note: "Illustrative concept — not the actual product",
+  },
   "cad-render": {
     label: "CAD render",
     note: "Digital design model. Not a photograph of physical hardware.",
   },
   "prototype-photo": {
-    label: "Prototype photograph",
+    label: "Photograph of prototype",
     note: "Development hardware. Not representative of a production unit.",
   },
 };
@@ -31,7 +37,7 @@ export type Engine = {
   summary: string;
   intro: string[];
   applications: { title: string; body: string }[];
-  media: ProductMedia | null;
+  media: ProductMedia;
 };
 
 export const engines: Engine[] = [
@@ -60,7 +66,13 @@ export const engines: Engine[] = [
         body: "Integrators and developers looking at compact jet propulsion beyond conventional airframes.",
       },
     ],
-    media: null,
+    media: {
+      src: "/images/as100-illustrative.webp",
+      alt: "Illustrative concept of a small turbojet engine (AS-100 programme)",
+      kind: "illustrative",
+      width: 1280,
+      height: 720,
+    },
   },
   {
     slug: "as-20",
@@ -86,7 +98,13 @@ export const engines: Engine[] = [
         body: "Engineering teams exploring small-scale jet propulsion for unmanned systems.",
       },
     ],
-    media: null,
+    media: {
+      src: "/images/as20-illustrative.webp",
+      alt: "Illustrative concept of a compact turbojet engine (AS-20 programme)",
+      kind: "illustrative",
+      width: 1280,
+      height: 720,
+    },
   },
 ];
 
@@ -131,3 +149,63 @@ export const ecuOfferings = [
     ],
   },
 ] as const;
+
+/** Site imagery registry (brand kit). Alt text and captions follow MANIFEST.md exactly. */
+export type SiteImage = { src: string; alt: string; width: number; height: number; caption?: string };
+
+export const siteImages = {
+  heroBg: {
+    src: "/images/hero-bg.webp",
+    srcMobile: "/images/hero-bg-1280.webp",
+    alt: "Close-up of titanium turbine blades in dark blue light (illustrative)",
+    width: 1920,
+    height: 1080,
+    caption: "Illustrative imagery",
+  },
+  ecu: {
+    src: "/images/ecu-illustrative.webp",
+    alt: "Illustrative concept of an engine control unit and its circuit board",
+    width: 1280,
+    height: 720,
+    caption: "Illustrative concept — not the actual product",
+  },
+  engineSchematic: {
+    src: "/images/engine-schematic.svg",
+    alt: "Generic single-spool turbojet architecture schematic: inlet, compressor, combustor, turbine, exhaust nozzle",
+    width: 1600,
+    height: 720,
+    caption: "Illustrative schematic — generic architecture, not a product drawing",
+  },
+  ecuArchitecture: {
+    src: "/images/ecu-architecture.svg",
+    alt: "Generic engine control unit block diagram: sensor inputs, control unit, actuator outputs",
+    width: 1600,
+    height: 720,
+    caption: "Illustrative block diagram — not a product specification",
+  },
+  machining: {
+    src: "/images/rd-machining.webp",
+    alt: "Precision machining of a turbine wheel (illustrative)",
+    width: 1280,
+    height: 720,
+    caption: "Illustrative imagery",
+  },
+  airflow: {
+    src: "/images/rd-airflow.webp",
+    alt: "Abstract airflow streamlines through a ring-shaped turbine geometry (illustrative)",
+    width: 1280,
+    height: 720,
+    caption: "Illustrative imagery — abstract visualisation, not simulation or test data",
+  },
+  visionSky: {
+    src: "/images/bg-vision-sky.webp",
+    alt: "",
+    width: 1920,
+    height: 1080,
+    caption: "Illustrative imagery",
+  },
+} as const;
+
+export const bg = {
+  titanium: { src: "/images/bg-titanium.webp" },
+} as const;

@@ -15,6 +15,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        background="titanium"
         eyebrow="Contact"
         title="Make an enquiry."
         lead="For UAV manufacturers, aerospace OEMs, propulsion developers and engineering teams. Tell us what you are building and what you need."
