@@ -9,7 +9,7 @@ import Image from "next/image";
 
 /** Stacked lockup. size: "header" (compact, 48-60px tall) or "brand" (large brand moment). */
 export function Logo({ className = "", size = "header" }: { className?: string; size?: "header" | "brand" }) {
-  const dims = size === "brand" ? "h-28 w-auto sm:h-32" : "h-12 w-auto md:h-14 lg:h-[3.75rem]";
+  const dims = size === "brand" ? "h-28 w-auto sm:h-32" : "h-14 w-auto lg:h-[4.75rem]";
   return (
     <Image
       unoptimized

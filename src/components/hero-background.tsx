@@ -23,12 +23,12 @@ export function HeroBackground() {
           {...rest}
           alt={siteImages.heroBg.alt}
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover object-right"
+          className="absolute inset-0 h-full w-full object-cover object-[78%_40%] md:object-right"
         />
       </picture>
       {/* Left-to-right midnight scrim keeps the headline legible */}
       <div
-        className="absolute inset-0 bg-[linear-gradient(to_right,rgba(5,11,22,0.95)_0%,rgba(5,11,22,0.8)_50%,rgba(5,11,22,0.2)_100%)] max-md:bg-[linear-gradient(to_right,rgba(5,11,22,0.95)_0%,rgba(5,11,22,0.88)_60%,rgba(5,11,22,0.62)_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(to_right,rgba(5,11,22,0.95)_0%,rgba(5,11,22,0.8)_50%,rgba(5,11,22,0.2)_100%)] max-md:bg-[linear-gradient(to_bottom,rgba(5,11,22,0.55)_0%,rgba(5,11,22,0.72)_45%,rgba(5,11,22,0.9)_100%)]"
         aria-hidden="true"
       />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-midnight to-transparent" aria-hidden="true" />

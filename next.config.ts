@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  env: { BUILD_DATE: new Date().toISOString() },
   turbopack: {
     rules: {
       "*.css": {

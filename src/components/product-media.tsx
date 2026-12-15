@@ -3,7 +3,7 @@ import { mediaCaptions, type Engine, type SiteImage } from "@/lib/products";
 
 export function MediaBadge({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex shrink-0 items-center gap-2 border border-line px-2.5 py-1 font-mono text-[0.68rem] font-medium tracking-[0.14em] text-titanium uppercase">
+    <span className="inline-flex shrink-0 items-center gap-2 border border-[rgba(201,209,218,0.28)] px-2.5 py-1 font-mono text-[0.75rem] font-medium tracking-[0.12em] text-titanium-light uppercase">
       <span className="h-1.5 w-1.5 bg-blue" aria-hidden="true" />
       {children}
     </span>
@@ -12,7 +12,7 @@ export function MediaBadge({ children }: { children: React.ReactNode }) {
 
 export function Caption({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <p className={"font-mono text-[0.7rem] leading-relaxed tracking-[0.06em] text-steel " + className}>{children}</p>
+    <p className={"font-mono text-[0.8125rem] leading-relaxed tracking-[0.02em] text-ice " + className}>{children}</p>
   );
 }
 
@@ -21,7 +21,7 @@ export function ProtoChip({ className = "" }: { className?: string }) {
   return (
     <span
       className={
-        "inline-flex items-center gap-2 border border-[rgba(201,209,218,0.28)] bg-midnight/80 px-2.5 py-1 font-mono text-[0.68rem] font-medium tracking-[0.14em] text-steel uppercase backdrop-blur " +
+        "inline-flex items-center gap-2 border border-[rgba(201,209,218,0.28)] bg-midnight/85 px-2.5 py-1 font-mono text-[0.75rem] font-medium tracking-[0.12em] text-titanium-light uppercase backdrop-blur " +
         className
       }
     >
@@ -87,7 +87,10 @@ export function Figure({
   const isSvg = image.src.endsWith(".svg");
   return (
     <figure className={className}>
-      <div className={"relative overflow-hidden border border-line bg-navy " + (scrollOnMobile ? "overflow-x-auto" : "")}>
+      <div
+        className={"relative overflow-hidden border border-line bg-navy " + (scrollOnMobile ? "overflow-x-auto" : "")}
+        {...(scrollOnMobile ? { tabIndex: 0, role: "region", "aria-label": image.alt + " (scrollable)" } : {})}
+      >
         <div className={"relative " + aspect + (scrollOnMobile ? " min-w-[44rem] md:min-w-0" : "")}>
           <Image
             src={image.src}

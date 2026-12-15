@@ -76,8 +76,6 @@ const jsonLd = {
     contactType: "sales",
     email: company.email,
     telephone: "+91-9835680146",
-    areaServed: "Worldwide",
-    availableLanguage: ["en", "hi"],
   },
 };
 

@@ -4,6 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { enquiryTypes, productOptions, type EnquiryField } from "@/lib/enquiry";
 
 const FALLBACK_EMAIL = "jhaadityakumar367@gmail.com";
+const FIELD_ORDER: EnquiryField[] = ["name", "company", "email", "phone", "enquiryType", "product", "message"];
+const FIELD_LABELS: Record<EnquiryField, string> = {
+  name: "Name",
+  company: "Company",
+  email: "Email",
+  phone: "Phone",
+  enquiryType: "Enquiry type",
+  product: "Product of interest",
+  message: "Message",
+};
 
 type Status =
   | { kind: "idle" }
@@ -12,7 +22,7 @@ type Status =
   | { kind: "error"; message: string; showEmail: boolean };
 
 const inputCls =
-  "mt-2 block w-full border border-white/15 bg-midnight px-4 py-3 text-silver placeholder:text-muted/70 transition-colors focus:border-electric focus:outline-none aria-[invalid=true]:border-red-400";
+  "mt-2 block w-full border border-white/15 bg-midnight px-4 py-3 text-silver placeholder:text-steel transition-colors focus:border-electric focus:outline-none aria-[invalid=true]:border-red-400";
 
 export function ContactForm({
   defaultEnquiryType = "",
@@ -22,6 +32,8 @@ export function ContactForm({
   defaultProduct?: string;
 }) {
   const startedAt = useRef(0);
+  const formRef = useRef<HTMLFormElement>(null);
+  const summaryRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [errors, setErrors] = useState<Partial<Record<EnquiryField, string[]>>>({});
 
@@ -50,14 +62,22 @@ export function ContactForm({
         form.reset();
         return;
       }
-      if (json.fieldErrors) setErrors(json.fieldErrors);
+      const fieldErrors = json.fieldErrors ?? {};
+      setErrors(fieldErrors);
       setStatus({
         kind: "error",
         message: json.error ?? "Something went wrong. Please email us directly.",
-        showEmail: res.status >= 500 || res.status === 429,
+        showEmail: res.status !== 422,
+      });
+      // Move focus to the first invalid field, or to the error summary.
+      const first = FIELD_ORDER.find((f) => fieldErrors[f]);
+      requestAnimationFrame(() => {
+        const el = first ? formRef.current?.querySelector<HTMLElement>("#f-" + first) : summaryRef.current;
+        el?.focus();
       });
     } catch {
       setStatus({ kind: "error", message: "Network error. Please email us directly.", showEmail: true });
+      requestAnimationFrame(() => summaryRef.current?.focus());
     }
   }
 
@@ -82,7 +102,7 @@ export function ContactForm({
   });
   const err = (name: EnquiryField) =>
     errors[name] ? (
-      <p id={"e-" + name} className="mt-2 text-sm text-red-300">{errors[name]![0]}</p>
+      <p id={"e-" + name} className="mt-2 text-sm text-red-200">{errors[name]![0]}</p>
     ) : null;
   const label = (name: EnquiryField, text: string, optional = false) => (
     <label htmlFor={"f-" + name} className="text-sm font-medium text-titanium">
@@ -91,7 +111,36 @@ export function ContactForm({
   );
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-6" aria-describedby="form-note">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-6" aria-describedby="form-note">
+      <div aria-live="assertive">
+        {status.kind === "error" ? (
+          <div
+            ref={summaryRef}
+            tabIndex={-1}
+            role="alert"
+            aria-labelledby="error-summary-title"
+            className="border border-red-400/50 bg-red-400/[0.08] p-5 text-sm text-red-100 focus:outline-2 focus:outline-red-300"
+          >
+            <p id="error-summary-title" className="font-medium">{status.message}</p>
+            {FIELD_ORDER.some((f) => errors[f]) ? (
+              <ul className="mt-3 list-disc space-y-1 pl-5">
+                {FIELD_ORDER.filter((f) => errors[f]).map((f) => (
+                  <li key={f}>
+                    <a href={"#f-" + f} className="underline underline-offset-4">
+                      {FIELD_LABELS[f]}: {errors[f]![0]}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {status.showEmail ? (
+              <p className="mt-2">
+                Email: <a className="font-medium text-silver underline underline-offset-4" href={"mailto:" + FALLBACK_EMAIL + "?subject=Enquiry"}>{FALLBACK_EMAIL}</a>
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
       <div className="grid gap-6 sm:grid-cols-2">
         <div>{label("name", "Name")}<input {...field("name")} type="text" autoComplete="name" required maxLength={100} className={inputCls} />{err("name")}</div>
         <div>{label("company", "Company")}<input {...field("company")} type="text" autoComplete="organization" required maxLength={150} className={inputCls} />{err("company")}</div>
@@ -126,18 +175,6 @@ export function ContactForm({
         <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div aria-live="polite">
-        {status.kind === "error" ? (
-          <div role="alert" className="border border-red-400/40 bg-red-400/[0.06] p-5 text-sm text-red-200">
-            <p>{status.message}</p>
-            {status.showEmail ? (
-              <p className="mt-2">
-                Email: <a className="font-medium text-silver underline underline-offset-4" href={"mailto:" + FALLBACK_EMAIL + "?subject=Enquiry"}>{FALLBACK_EMAIL}</a>
-              </p>
-            ) : null}
-          </div>
-        ) : null}
-      </div>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p id="form-note" className="text-xs leading-relaxed text-muted">

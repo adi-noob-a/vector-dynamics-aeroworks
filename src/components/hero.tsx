@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ButtonLink } from "./ui";
+import { ButtonLink, VectorLine } from "./ui";
 
 export function HeroCopy() {
   const reduce = useReducedMotion();
@@ -11,7 +11,10 @@ export function HeroCopy() {
     transition: { duration: reduce ? 0.01 : 0.6, ease: [0.2, 0.7, 0.2, 1] as const, delay: reduce ? 0 : d },
   });
   return (
-    <div className="container-x relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-center pt-20 pb-28 md:py-28">
+    <div className="container-x relative flex min-h-[calc(100svh-5rem)] flex-col justify-center pt-16 pb-12 md:py-28 lg:min-h-[calc(100svh-6rem)] lg:pb-48">
+      <motion.div {...item(0)}>
+        <VectorLine long className="mb-6 !w-40" />
+      </motion.div>
       <motion.p className="eyebrow" {...item(0.05)}>
         Indian aerospace propulsion · Ranchi, India
       </motion.p>

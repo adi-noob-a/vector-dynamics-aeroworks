@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProductMedia } from "./product-media";
+import { ProductMoment } from "./product-moment";
 import { DevelopmentStatus } from "./development-status";
 import { Reveal } from "./reveal";
 import { Arrow, ButtonLink, CtaBand, Placeholder, SectionHeading, StatusPill } from "./ui";
@@ -30,7 +31,8 @@ export function EnginePage({ engine }: { engine: Engine }) {
               <span aria-current="page" className="text-titanium">{engine.name}</span>
             </nav>
             <h1 className="display mt-8 text-6xl font-semibold md:text-8xl">{engine.name}</h1>
-            <p className="mt-4 font-mono text-electric-soft">{engine.thrustClass} thrust class · mini jet engine</p>
+            <p className="mt-5 font-mono text-4xl font-medium tracking-[-0.03em] text-titanium-light tabular-nums md:text-5xl">{engine.thrustClass}</p>
+            <p className="mt-2 font-mono text-[0.8125rem] tracking-[0.12em] text-ice uppercase">Thrust class · mini jet engine</p>
             <div className="mt-6"><StatusPill /></div>
             <p className="display mt-8 text-2xl leading-snug font-normal">{engine.headline}</p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
@@ -50,10 +52,12 @@ export function EnginePage({ engine }: { engine: Engine }) {
         </Reveal>
       </section>
 
-      <section className="border-y border-white/[0.06] bg-navy/50">
+      <ProductMoment engine={engine} link={false} />
+
+      <section className="bg-navy/50">
         <div className="container-x py-24">
           <Reveal><SectionHeading eyebrow="Intended applications" title={"Where " + engine.name + " is aimed."} lead="Suitability for any specific platform is assessed case by case with the integrator." /></Reveal>
-          <div className="mt-14 grid gap-px border border-white/[0.08] bg-white/[0.08] md:grid-cols-3">
+          <div className={"mt-14 grid gap-px border border-white/[0.08] bg-white/[0.08] " + (engine.applications.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3")}>
             {engine.applications.map((a, i) => (
               <div key={a.title} className="bg-midnight p-8">
                 <span className="font-mono text-xs text-electric-soft">{"0" + (i + 1)}</span>

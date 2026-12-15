@@ -3,7 +3,8 @@ import { LogoStacked } from "@/components/logo";
 import { Reveal } from "@/components/reveal";
 import Image from "next/image";
 import { Caption } from "@/components/product-media";
-import { siteImages } from "@/lib/products";
+import { getEngine, siteImages } from "@/lib/products";
+import { ProductMoment } from "@/components/product-moment";
 import { CtaBand, PageHero, SectionHeading } from "@/components/ui";
 
 export const metadata = pageMetadata({
@@ -56,7 +57,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="border-t border-white/[0.06] bg-graphite/50">
+      <ProductMoment engine={getEngine("as-100")} />
+      <section className="bg-graphite/50">
         <div className="container-x py-24">
           <SectionHeading eyebrow="Engineering philosophy" title="Three principles we hold ourselves to." />
           <div className="mt-14 grid gap-px border border-white/[0.08] bg-white/[0.08] md:grid-cols-3">

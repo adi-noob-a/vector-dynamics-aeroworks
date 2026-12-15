@@ -55,6 +55,7 @@ export function SectionHeading({
 }) {
   return (
     <div className={"max-w-3xl " + className}>
+      <VectorLine className="mb-5" />
       <p className="eyebrow">{eyebrow}</p>
       <h2 className="display mt-5 text-3xl leading-[1.1] font-medium md:text-[2.75rem]">{title}</h2>
       {lead ? <p className="mt-6 text-base leading-relaxed text-muted md:text-lg">{lead}</p> : null}
@@ -105,10 +106,11 @@ export function PageHero({
       )}
       <div className="container-x relative pt-20 pb-16 md:pt-28 md:pb-24">
         {background === "hero" ? (
-          <p className="absolute right-[clamp(1.25rem,4vw,3rem)] bottom-4 font-mono text-[0.68rem] tracking-[0.08em] text-steel">
+          <p className="absolute right-[clamp(1.25rem,4vw,3rem)] bottom-4 font-mono text-[0.75rem] tracking-[0.04em] text-ice">
             Illustrative imagery
           </p>
         ) : null}
+        <VectorLine className="mb-5" />
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="display mt-6 max-w-4xl text-4xl leading-[1.05] font-medium md:text-6xl">{title}</h1>
         {lead ? <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">{lead}</p> : null}
@@ -120,7 +122,7 @@ export function PageHero({
 
 export function StatusPill({ children = "Prototype · In development" }: { children?: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 border border-[rgba(201,209,218,0.28)] px-2.5 py-1 font-mono text-[0.68rem] font-medium tracking-[0.14em] text-steel uppercase">
+    <span className="inline-flex items-center gap-2 border border-[rgba(201,209,218,0.28)] px-2.5 py-1 font-mono text-[0.75rem] font-medium tracking-[0.12em] text-titanium-light uppercase">
       <span className="h-1.5 w-1.5 bg-blue" aria-hidden="true" />
       {children}
     </span>
@@ -129,8 +131,8 @@ export function StatusPill({ children = "Prototype · In development" }: { child
 
 export function Placeholder({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 font-mono text-[0.78rem] text-muted">
-      <span className="h-px w-4 bg-muted/60" aria-hidden="true" />
+    <span className="inline-flex items-center gap-2 font-mono text-[0.8125rem] text-ice">
+      <span className="h-px w-4 bg-ice/60" aria-hidden="true" />
       {children}
     </span>
   );
@@ -153,6 +155,7 @@ export function CtaBand({
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(5,11,22,0.85),rgba(5,11,22,0.55))]" aria-hidden="true" />
       <div className="container-x relative flex flex-col gap-10 py-20 md:flex-row md:items-end md:justify-between md:py-28">
         <div className="max-w-2xl">
+          <VectorLine className="mb-5" />
           <p className="eyebrow">Enquiries</p>
           <h2 className="display mt-5 text-3xl leading-tight font-medium md:text-5xl">{title}</h2>
           <p className="mt-6 text-muted md:text-lg">{body}</p>
@@ -162,5 +165,30 @@ export function CtaBand({
         </ButtonLink>
       </div>
     </section>
+  );
+}
+
+/**
+ * "Thrust vector" motif: a thin line that draws in and ends in a small arrowhead.
+ * Used as the hero accent and as section dividers. Animation is CSS-only and is
+ * disabled under prefers-reduced-motion.
+ */
+export function VectorLine({ className = "", long = false }: { className?: string; long?: boolean }) {
+  return (
+    <span aria-hidden="true" className={"vector-line " + (long ? "vector-line--long " : "") + className}>
+      <span className="vector-line__shaft" />
+      <span className="vector-line__head" />
+    </span>
+  );
+}
+
+/** Full-width divider with the thrust-vector motif between sections. */
+export function VectorDivider() {
+  return (
+    <div aria-hidden="true" className="container-x">
+      <div className="vector-divider">
+        <VectorLine long />
+      </div>
+    </div>
   );
 }

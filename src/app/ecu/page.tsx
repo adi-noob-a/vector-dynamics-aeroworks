@@ -4,6 +4,7 @@ import { Reveal } from "@/components/reveal";
 import Image from "next/image";
 import { Caption, Figure, ProtoChip } from "@/components/product-media";
 import { siteImages } from "@/lib/products";
+import { EcuDiagramMobile } from "@/components/ecu-diagram-mobile";
 import { ButtonLink, CtaBand, PageHero, SectionHeading } from "@/components/ui";
 
 export const metadata = pageMetadata({
@@ -15,7 +16,7 @@ export const metadata = pageMetadata({
 const steps = [
   { t: "Requirements", d: "We start with your engine, platform and operating requirements." },
   { t: "Proposal", d: "An honest proposal on scope, approach and what is realistic." },
-  { t: "Development", d: "Hardware and firmware development with bench validation." },
+  { t: "Development", d: "Hardware and firmware development, with a validation plan agreed as part of the engagement." },
   { t: "Integration", d: "Support while the controller is integrated with your engine." },
 ];
 
@@ -25,8 +26,13 @@ export default function EcuPage() {
       <PageHero
         eyebrow="Engine control units"
         title="Engine control, matched to the engine."
-        lead="We develop engine control units for our own engine programmes and for propulsion developers. Choose an engine-specific solution, a configurable platform or fully custom development."
-      />
+        lead="We are developing engine control units for our own engine programmes and for propulsion developers. Choose an engine-specific solution, a configurable platform or fully custom development."
+      >
+        <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+          <ButtonLink href="/contact?product=ecu">Discuss an ECU requirement</ButtonLink>
+          <ButtonLink href="#ecu-offerings" variant="ghost">See the three options</ButtonLink>
+        </div>
+      </PageHero>
       <section className="container-x grid gap-12 py-16 lg:grid-cols-12 lg:items-center">
         <figure className="lg:col-span-7">
           <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-line bg-navy">
@@ -41,7 +47,7 @@ export default function EcuPage() {
           <p className="mt-5 text-muted">Whether you need a controller developed for one engine, a platform that can be configured, or a bespoke development programme, we start from your engine and your requirements.</p>
         </div>
       </section>
-      <section className="container-x pb-20">
+      <section id="ecu-offerings" className="container-x scroll-mt-28 pb-20">
         <div className="grid gap-6 lg:grid-cols-3">
           {ecuOfferings.map((o, i) => (
             <Reveal key={o.id} delay={i * 0.08}>
@@ -68,7 +74,8 @@ export default function EcuPage() {
       <section className="border-t border-white/[0.06] bg-navy">
         <div className="container-x py-20">
           <SectionHeading eyebrow="What an ECU does" title="Sensors in, control decisions out." lead="A generic view of how an engine control unit connects sensors, control logic and actuators. It is an illustration of the architecture, not a specification of our products." />
-          <Figure image={siteImages.ecuArchitecture} className="mt-12" scrollOnMobile />
+          <Figure image={siteImages.ecuArchitecture} className="mt-12 hidden md:block" />
+          <div className="mt-10"><EcuDiagramMobile /></div>
         </div>
       </section>
       <section className="border-t border-white/[0.06]">

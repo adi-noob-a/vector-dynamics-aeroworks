@@ -2,22 +2,23 @@ import Image from "next/image";
 import Link from "next/link";
 import { HeroCopy } from "@/components/hero";
 import { HeroBackground } from "@/components/hero-background";
+import { ThrustStrip } from "@/components/thrust-strip";
 import { Reveal } from "@/components/reveal";
 import { Arrow, ButtonLink, CtaBand, SectionHeading, StatusPill } from "@/components/ui";
 import { Caption, Figure, ProductMedia } from "@/components/product-media";
 import { ecuOfferings, engines, siteImages } from "@/lib/products";
 
 const capabilities = [
-  { title: "Gas turbine design", body: "Cycle, turbomachinery and combustion design for compact jet engines." },
-  { title: "Mechanical engineering", body: "Rotating assemblies, casings and structures designed for manufacture." },
-  { title: "Control electronics", body: "Engine control hardware and firmware developed alongside the engines." },
-  { title: "Integration support", body: "Working with platform teams on how propulsion fits the airframe." },
+  { title: "Gas turbine development", body: "We are building our cycle, turbomachinery and combustion design work for compact jet engines." },
+  { title: "Mechanical design", body: "Our development approach includes rotating assemblies, casings and structures designed with manufacture in mind." },
+  { title: "Control electronics", body: "We are developing engine control hardware and firmware alongside the engines." },
+  { title: "Integration support", body: "We intend to work with platform teams on how propulsion fits their airframe." },
 ];
 
 const approach = [
   { step: "01", title: "Model", body: "Design decisions start with analysis, not assumptions." },
   { step: "02", title: "Build", body: "Prototype hardware to test what the models predict." },
-  { step: "03", title: "Measure", body: "Instrumented testing to establish real performance." },
+  { step: "03", title: "Measure", body: "Our approach includes instrumented testing as prototypes progress." },
   { step: "04", title: "Publish", body: "Specifications released only after they are measured and validated." },
 ];
 
@@ -28,7 +29,10 @@ export default function Home() {
       <section className="relative isolate overflow-hidden">
         <HeroBackground />
         <HeroCopy />
-        <p className="absolute right-[clamp(1.25rem,4vw,3rem)] bottom-5 font-mono text-[0.68rem] tracking-[0.08em] text-steel">
+        <div className="container-x relative pb-16 lg:absolute lg:inset-x-0 lg:bottom-16 lg:pb-0">
+          <ThrustStrip className="lg:ml-auto lg:max-w-[38rem]" />
+        </div>
+        <p className="absolute right-[clamp(1.25rem,4vw,3rem)] bottom-4 font-mono text-[0.75rem] tracking-[0.04em] text-ice">
           {siteImages.heroBg.caption}
         </p>
       </section>
@@ -121,14 +125,12 @@ export default function Home() {
           <div className="lg:col-span-7">
             <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
               {ecuOfferings.map((o, i) => (
-                <Reveal key={o.id} delay={i * 0.08}>
-                  <li className="grid gap-3 py-8 sm:grid-cols-[4rem_1fr]">
+                <Reveal as="li" key={o.id} delay={i * 0.08} className="grid gap-3 py-8 sm:grid-cols-[4rem_1fr]">
                     <span className="font-mono text-sm text-blue">{o.index}</span>
                     <div>
                       <h3 className="display text-xl font-medium">{o.title}</h3>
                       <p className="mt-3 text-muted">{o.body}</p>
                     </div>
-                  </li>
                 </Reveal>
               ))}
             </ul>
@@ -141,7 +143,7 @@ export default function Home() {
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-6">
             <SectionHeading
-              eyebrow="Engineering capabilities"
+              eyebrow="Engineering approach"
               title="Propulsion and control, developed together."
               lead="Our work spans the engine and the electronics that run it, so the two are designed to work together from the start."
             />
@@ -185,13 +187,11 @@ export default function Home() {
           </div>
           <ol className="mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
             {approach.map((a, i) => (
-              <Reveal key={a.step} delay={i * 0.08}>
-                <li className="relative border-t border-white/15 pt-8">
+              <Reveal as="li" key={a.step} delay={i * 0.08} className="relative border-t border-white/15 pt-8">
                   <span className="absolute -top-px left-0 h-px w-12 bg-blue" aria-hidden="true" />
                   <span className="font-mono text-xs text-blue">{a.step}</span>
                   <h3 className="display mt-4 text-2xl font-medium">{a.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{a.body}</p>
-                </li>
               </Reveal>
             ))}
           </ol>

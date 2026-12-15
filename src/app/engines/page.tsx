@@ -41,7 +41,7 @@ export default function EnginesPage() {
       <section className="border-t border-white/[0.06] bg-graphite/50">
         <div className="container-x py-20">
           <SectionHeading eyebrow="At a glance" title="Choosing a programme." />
-          <div className="mt-10 overflow-x-auto">
+          <div className="mt-10 overflow-x-auto" tabIndex={0} role="region" aria-label="Engine programme comparison table (scrollable)">
             <table className="w-full min-w-[36rem] text-left text-sm">
               <caption className="sr-only">Comparison of engine programmes using published information only</caption>
               <thead>
@@ -53,8 +53,8 @@ export default function EnginesPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/[0.08]">
-                <tr><th scope="row" className="py-5 pr-6 font-medium text-silver">AS-100</th><td className="pr-6 font-mono">1,000 N</td><td className="pr-6">Multiple aircraft and propulsion applications</td><td>Prototype development</td></tr>
-                <tr><th scope="row" className="py-5 pr-6 font-medium text-silver">AS-20</th><td className="pr-6 font-mono">190 N</td><td className="pr-6">Smaller UAVs</td><td>Prototype development</td></tr>
+                <tr><th scope="row" className="py-5 pr-6 font-medium text-silver">AS-100</th><td className="pr-6 font-mono text-2xl text-titanium-light tabular-nums">1,000 N</td><td className="pr-6">Multiple aircraft and propulsion applications</td><td>Prototype development</td></tr>
+                <tr><th scope="row" className="py-5 pr-6 font-medium text-silver">AS-20</th><td className="pr-6 font-mono text-2xl text-titanium-light tabular-nums">190 N</td><td className="pr-6">Smaller UAVs</td><td>Prototype development</td></tr>
               </tbody>
             </table>
           </div>

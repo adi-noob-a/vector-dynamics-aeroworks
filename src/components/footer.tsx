@@ -42,20 +42,15 @@ export function Footer() {
           <p className="mt-6 max-w-xs text-sm leading-relaxed text-muted">
             Indian aerospace propulsion: mini jet engines and engine control systems for unmanned flight.
           </p>
-          <ul className="mt-6 space-y-1 font-mono text-[0.7rem] tracking-[0.14em] text-titanium/80 uppercase">
-            {company.philosophy.map((p) => (
-              <li key={p}>{p}</li>
-            ))}
-          </ul>
         </div>
 
         {groups.map((g) => (
           <div key={g.title} className="md:col-span-2">
             <h2 className="eyebrow">{g.title}</h2>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-4 space-y-1 text-sm md:mt-5 md:space-y-3">
               {g.links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-muted transition-colors hover:text-silver">
+                  <Link href={l.href} className="inline-flex min-h-11 items-center text-titanium/90 transition-colors hover:text-silver md:min-h-0">
                     {l.label}
                   </Link>
                 </li>
@@ -66,14 +61,14 @@ export function Footer() {
 
         <div className="md:col-span-3">
           <h2 className="eyebrow">Contact</h2>
-          <ul className="mt-5 space-y-3 text-sm text-muted">
+          <ul className="mt-4 space-y-1 text-sm text-muted">
             <li>
-              <a href={"mailto:" + company.email} className="break-all transition-colors hover:text-silver">
+              <a href={"mailto:" + company.email} className="inline-flex min-h-11 items-center break-all text-titanium/90 transition-colors hover:text-silver">
                 {company.email}
               </a>
             </li>
             <li>
-              <a href={company.phoneHref} className="transition-colors hover:text-silver">
+              <a href={company.phoneHref} className="inline-flex min-h-11 items-center text-titanium/90 transition-colors hover:text-silver">
                 {company.phoneDisplay}
               </a>
             </li>
@@ -90,7 +85,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/[0.06]">
-        <div className="container-x flex flex-col gap-3 py-6 text-xs text-muted md:flex-row md:items-center md:justify-between">
+        <div className="container-x flex flex-col gap-3 py-6 text-[0.8125rem] text-ice md:flex-row md:items-center md:justify-between">
           <p>© 2026 {company.legalName}. Registered in India.</p>
           <p>All engine programmes are prototypes in development. All imagery is illustrative.</p>
         </div>

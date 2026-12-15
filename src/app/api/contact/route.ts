@@ -5,7 +5,7 @@ import { enquirySchema } from "@/lib/enquiry";
 const FALLBACK_EMAIL = "jhaadityakumar367@gmail.com";
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
-const MIN_FILL_MS = 3000;
+const MIN_FILL_MS = 1500;
 const MAX_FILL_MS = 24 * 60 * 60 * 1000;
 
 // Best-effort, per-instance rate limit. For stronger guarantees use a shared store (e.g. Upstash Redis).
@@ -60,20 +60,25 @@ export async function POST(req: Request) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return json(400, { error: "Invalid request body." });
   const raw = body as Record<string, unknown>;
 
-  if (typeof raw.website === "string" && raw.website.trim() !== "") {
-    return json(400, { error: "Submission rejected." });
-  }
-  const startedAt = Number(raw.startedAt);
-  const elapsed = Date.now() - startedAt;
-  if (!Number.isFinite(startedAt) || startedAt <= 0 || elapsed < MIN_FILL_MS || elapsed > MAX_FILL_MS) {
-    return json(400, { error: "Submission rejected. Please reload the page and try again." });
-  }
-
+  // 1. Field validation first, so real users always get actionable feedback.
   const parsed = enquirySchema.safeParse(raw);
   if (!parsed.success) {
     return json(422, { error: "Please correct the highlighted fields.", fieldErrors: z.flattenError(parsed.error).fieldErrors });
   }
   const d = parsed.data;
+
+  // 2. Spam signals: honeypot, then a soft time gate. A missing timestamp is tolerated
+  //    (e.g. scripts blocked); only implausibly fast or stale submissions are rejected.
+  if (typeof raw.website === "string" && raw.website.trim() !== "") {
+    return json(400, { error: "Submission rejected." });
+  }
+  const startedAt = Number(raw.startedAt);
+  if (Number.isFinite(startedAt) && startedAt > 0) {
+    const elapsed = Date.now() - startedAt;
+    if (elapsed < MIN_FILL_MS || elapsed > MAX_FILL_MS) {
+      return json(400, { error: "Submission rejected. Please wait a moment and try again, or email us directly.", fallbackEmail: FALLBACK_EMAIL });
+    }
+  }
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {

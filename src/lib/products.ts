@@ -54,16 +54,16 @@ export const engines: Engine[] = [
     ],
     applications: [
       {
-        title: "Unmanned aircraft",
-        body: "Jet-powered unmanned platforms where a 1,000 N class engine fits the airframe and mission.",
-      },
-      {
-        title: "Multiple aircraft types",
-        body: "The programme is intended for use across several aircraft configurations rather than a single airframe.",
+        title: "Multiple aircraft applications",
+        body: "The programme is intended for more than one aircraft application, rather than a single airframe.",
       },
       {
         title: "Propulsion applications",
-        body: "Integrators and developers looking at compact jet propulsion beyond conventional airframes.",
+        body: "Compact jet propulsion for integrators and developers working on propulsion systems beyond one airframe type.",
+      },
+      {
+        title: "Unmanned aircraft",
+        body: "Including jet-powered unmanned platforms where a 1,000 N class engine fits the airframe and mission.",
       },
     ],
     media: {
@@ -90,12 +90,8 @@ export const engines: Engine[] = [
         body: "Compact unmanned aircraft that need jet propulsion in the 190 N thrust class.",
       },
       {
-        title: "Platform developers",
-        body: "UAV and drone manufacturers evaluating jet propulsion for new or upcoming airframes.",
-      },
-      {
-        title: "Propulsion research",
-        body: "Engineering teams exploring small-scale jet propulsion for unmanned systems.",
+        title: "UAV and drone manufacturers",
+        body: "Manufacturers evaluating jet propulsion for smaller unmanned airframes, new or upcoming.",
       },
     ],
     media: {
