@@ -66,3 +66,26 @@ The site must not publish invented specifications, performance, certifications, 
 ## Deploying to Vercel
 
 Import the GitHub repo as a new Vercel project (framework: Next.js, default settings), add the environment variables above, and deploy.
+
+## Branching and release workflow
+
+| Branch | Purpose | Deploys to |
+| --- | --- | --- |
+| `main` | Production. Always releasable. | Vercel Production → <https://vdaeroworks.com> (auto-deploy on every push/merge) |
+| `dev` | Integration / staging branch for ongoing work. | Vercel Preview URL |
+| `feat/*`, `fix/*`, `chore/*` | Short-lived work branches, created off `dev`. | Vercel Preview URL per branch/PR |
+
+Workflow:
+
+1. Branch off `dev`: `git checkout dev && git pull && git checkout -b feat/<short-name>` (or `fix/<short-name>`).
+2. Commit with clear, conventional messages (`feat:`, `fix:`, `chore:`, `docs:`, `ci:`), push, and open a pull request **into `dev`**.
+3. The PR gets a Vercel Preview deployment URL and must pass the **CI** checks (`.github/workflows/ci.yml`: Next.js type generation, `tsc --noEmit`, `npm run lint`, brand/compliance guard, `npm run build`).
+4. After review, merge the PR into `dev`.
+5. When `dev` is ready for release, open a pull request **from `dev` into `main`**. Once CI passes and it is merged, Vercel automatically deploys `main` to <https://vdaeroworks.com>.
+6. After each production deploy, smoke-check the routes, `sitemap.xml`, `robots.txt`, canonical URLs and the contact API on <https://vdaeroworks.com>. To roll back, promote the previous production deployment in Vercel and revert the offending commit on `main` via a PR.
+
+Do not push directly to `main`; changes reach production only through a reviewed PR from `dev`.
+
+### CI
+
+GitHub Actions runs on pushes to `main` and `dev` and on pull requests targeting `main` or `dev`. The job fails if TypeScript, lint, the production build, or the brand/compliance guard (no reference to another company with a similar name in `src/` or `public/`) fails.
