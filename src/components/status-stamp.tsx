@@ -1,4 +1,4 @@
-export type BandTone = "A" | "B" | "L" | "G";
+export type BandTone = "A" | "B";
 
 export function StatusStamp({
   label = "Prototype · In development",
@@ -11,18 +11,11 @@ export function StatusStamp({
   onImage?: boolean;
   className?: string;
 }) {
-  const isLight = band === "L" && !onImage;
-  const boxCls = isLight
-    ? "border-[rgba(10,18,34,0.35)] bg-transparent text-ink"
-    : onImage
-      ? "border-white/25 bg-graphite/95 text-titanium-light"
-      : "border-white/25 bg-transparent text-titanium-light";
+  const boxCls = onImage
+    ? "border-white/25 bg-graphite/95 text-titanium-light"
+    : "border-white/25 bg-transparent text-titanium-light";
 
-  const dotCls = isLight
-    ? "bg-blue-deep"
-    : band === "A" && !onImage
-      ? "bg-blue"
-      : "bg-blue-bright";
+  const dotCls = band === "A" && !onImage ? "bg-blue" : "bg-blue-bright";
 
   return (
     <span

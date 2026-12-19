@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { company } from "@/lib/site";
 import { siteImages } from "@/lib/products";
-import { StatusStamp, type BandTone } from "./status-stamp";
+import { StatusStamp } from "./status-stamp";
 
 export function Arrow({ className = "" }: { className?: string }) {
   return (
@@ -14,18 +14,6 @@ export function Arrow({ className = "" }: { className?: string }) {
       →
     </span>
   );
-}
-
-export function StatusPill({
-  label = "Prototype · In development",
-  band = "A",
-  className = "",
-}: {
-  label?: string;
-  band?: BandTone;
-  className?: string;
-}) {
-  return <StatusStamp label={label} band={band} className={className} />;
 }
 
 export function ButtonLink({

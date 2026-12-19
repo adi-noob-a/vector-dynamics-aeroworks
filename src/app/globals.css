@@ -9,9 +9,6 @@
   --color-navy-2: #0f1d36;
   --color-graphite: #1b2638;
   --color-graphite-card: #0d1422;
-  --color-graphite-raised: #111827;
-  --color-graphite-2: #243249;
-  --color-steel: #7c8ba1;
   --color-ice: #8fa3bf;
   --color-titanium: #c9d1da;
   --color-titanium-light: #e6ebf1;
@@ -24,23 +21,15 @@
   --color-blue-press: #1a56be;
 
   --color-control-border-dark: #6b7483;
-  --color-control-border-light: #5a6270;
 
   --font-display: var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
 
-  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 :root {
-  --hairline-dark: rgba(255, 255, 255, 0.08);
-  --hairline-dark-strong: rgba(255, 255, 255, 0.16);
-  --hairline-light: rgba(10, 18, 34, 0.14);
-  --hairline-light-strong: rgba(10, 18, 34, 0.28);
-  --control-border-dark: #6b7483;
-  --control-border-light: #5a6270;
   --band-bg: #060a12;
 }
 
@@ -193,23 +182,6 @@ body {
   color: var(--color-titanium);
 }
 
-.band-l {
-  background-color: var(--color-titanium-light);
-  --band-bg: var(--color-titanium-light);
-  color: var(--color-ink);
-  color-scheme: light;
-}
-
-.band-l :focus-visible {
-  outline: 2px solid var(--color-blue-deep);
-  outline-offset: 3px;
-}
-
-.band-l ::selection {
-  background: rgb(31 99 214 / 0.22);
-  color: var(--color-ink);
-}
-
 .skip-link {
   position: absolute;
   left: 1rem;
@@ -244,33 +216,6 @@ body {
   background:
     linear-gradient(to right, var(--band-bg) 0%, transparent 5%, transparent 95%, var(--band-bg) 100%),
     linear-gradient(to bottom, var(--band-bg) 0%, transparent 6%, transparent 92%, var(--band-bg) 100%);
-}
-
-/* Registration marks (+) at plate corners */
-.reg-mark {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  pointer-events: none;
-  z-index: 2;
-}
-.reg-mark::before,
-.reg-mark::after {
-  content: "";
-  position: absolute;
-  background: rgba(201, 209, 218, 0.35);
-}
-.reg-mark::before {
-  left: 4px;
-  top: 0;
-  width: 1px;
-  height: 9px;
-}
-.reg-mark::after {
-  top: 4px;
-  left: 0;
-  width: 9px;
-  height: 1px;
 }
 
 @media (prefers-reduced-motion: reduce) {

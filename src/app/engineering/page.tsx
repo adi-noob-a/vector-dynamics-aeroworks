@@ -47,7 +47,6 @@ export default function EngineeringPage() {
               width={siteImages.propulsionArchitecture.width}
               height={siteImages.propulsionArchitecture.height}
               unoptimized
-              priority
               className="mx-auto max-h-[340px] w-auto"
             />
           </div>

@@ -1,4 +1,4 @@
-export type MediaKind = "illustrative" | "cad-render" | "prototype-photo";
+type MediaKind = "illustrative" | "cad-render" | "prototype-photo";
 
 /**
  * Product imagery registry. Every product currently points at an illustrative
@@ -6,7 +6,7 @@ export type MediaKind = "illustrative" | "cad-render" | "prototype-photo";
  * photographs arrive, replace src/alt and set kind to "cad-render" or
  * "prototype-photo" — the caption changes automatically.
  */
-export type ProductMedia = {
+type ProductMedia = {
   src: string;
   alt: string;
   kind: MediaKind;
@@ -155,8 +155,6 @@ export const ecuOfferings = [
   },
 ] as const;
 
-export type SiteImage = { src: string; alt: string; width: number; height: number; caption?: string };
-
 export const siteImages = {
   heroBg: {
     src: "/images/hero-bg.webp",
@@ -179,33 +177,5 @@ export const siteImages = {
     width: 1200,
     height: 560,
     caption: "Illustrative engineering schematic — generic propulsion architecture, not a product drawing",
-  },
-  ecuArchitecture: {
-    src: "/images/ecu-architecture.svg",
-    alt: "Generic engine control unit block diagram: sensor inputs, control unit, actuator outputs",
-    width: 1600,
-    height: 720,
-    caption: "Illustrative block diagram — not a product specification",
-  },
-  machining: {
-    src: "/images/rd-machining.webp",
-    alt: "Illustrative imagery of precision machining of a turbine impeller rotor on a rotary fixture",
-    width: 1600,
-    height: 1066,
-    caption: "Illustrative imagery",
-  },
-  airflow: {
-    src: "/images/rd-airflow.webp",
-    alt: "Illustrative dark-field aerodynamic streamline visualization around a micro-turbojet intake profile",
-    width: 1600,
-    height: 1066,
-    caption: "Illustrative imagery — abstract visualisation, not simulation or test data",
-  },
-  visionSky: {
-    src: "/images/bg-vision-sky.webp",
-    alt: "",
-    width: 1920,
-    height: 1080,
-    caption: "Illustrative imagery",
   },
 } as const;

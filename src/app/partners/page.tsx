@@ -14,6 +14,7 @@ const whyNowFacts = [
   {
     stat: "₹1.78 lakh crore",
     label: "Record domestic defence production (FY 2025–26)",
+    shortBody: "Up 15.6% YoY; private share 24% (~₹42,000 cr); exports ₹38,424 cr.",
     body: "Annual defence output grew 15.6% YoY to ₹1.78 lakh crore, with the private sector at 24% (~₹42,000 crore) and exports reaching ₹38,424 crore.",
     sources: [
       {
@@ -25,6 +26,7 @@ const whyNowFacts = [
   {
     stat: "6% vs 69%",
     label: "Widest indigenisation gap lies in propulsion",
+    shortBody: "Only 6% of propulsion items across 5,417 PIL entries vs 69% mechanical.",
     body: "Across 5,417 entries in six Positive Indigenisation Lists, only 6% of propulsion, engine and transmission items were labelled already indigenised — versus 69% for mechanical hardware.",
     sources: [
       {
@@ -36,6 +38,7 @@ const whyNowFacts = [
   {
     stat: "350 kg class",
     label: "National focus on expendable turbojets",
+    shortBody: "DRDO GTRE & Azad realised India's first indigenous 350 kg-class turbojet.",
     body: "In July 2026, DRDO's GTRE and Azad Engineering realised India's first indigenous 350 kg-class expendable turbojet, highlighting national priority on domestic small gas-turbine ecosystems.",
     sources: [
       {
@@ -47,6 +50,7 @@ const whyNowFacts = [
   {
     stat: "₹1,981.90 cr · 676 startups",
     label: "Indigenous UAV demand and startup pathways",
+    shortBody: "MoD ₹1,981.90 cr UAV procurement; iDEX 676 startups, 548 contracts, ₹2,326 cr.",
     body: "MoD emergency procurement (₹1,981.90 crore, Jun 2025) covered indigenous drones and loitering munitions; iDEX has onboarded 676 startups/MSMEs with 548 R&D contracts and ₹2,326 crore in procurement.",
     sources: [
       {
@@ -127,6 +131,7 @@ const tracks = [
   {
     title: "Investors",
     eyebrow: "Capital & backing",
+    shortBody: "Deep-tech investors backing indigenous propulsion.",
     body: "Deep-tech and aerospace investors backing indigenous Indian propulsion from early engineering through validated hardware.",
     cta: "Investor enquiry",
     href: "/contact?type=investor",
@@ -134,6 +139,7 @@ const tracks = [
   {
     title: "Academic & Research Institutions",
     eyebrow: "Simulation & labs",
+    shortBody: "Universities & labs for CFD/FEA, ANSYS and test research.",
     body: "Universities and propulsion labs collaborating on CFD/FEA validation, simulation software access (including ANSYS) and test research.",
     cta: "Academic collaboration",
     href: "/contact?type=academic",
@@ -141,6 +147,7 @@ const tracks = [
   {
     title: "Government & Defence Bodies",
     eyebrow: "Indigenous programmes",
+    shortBody: "Defence & R&D agencies evaluating indigenous propulsion.",
     body: "Agencies and defence stakeholders evaluating indigenous unmanned propulsion development and R&D grant pathways.",
     cta: "Government / defence enquiry",
     href: "/contact?type=government",
@@ -148,6 +155,7 @@ const tracks = [
   {
     title: "Manufacturing Partners",
     eyebrow: "CNC & casting",
+    shortBody: "5-axis CNC shops & casting foundries for prototypes.",
     body: "Precision 5-axis CNC machining shops and investment casting foundries capable of prototype turbomachinery components.",
     cta: "Manufacturing partnership",
     href: "/contact?type=manufacturing",
@@ -167,7 +175,7 @@ export default function PartnersPage() {
       />
 
       {/* 2. Why now */}
-      <Section band="A" eyebrow="Why now" compact>
+      <Section band="A" eyebrow="Why now" compact className="[&>div]:py-5 md:[&>div]:py-8">
         <div className="max-w-[52rem]">
           <h2 className="type-h2 text-titanium-light">
             Why indigenous small jet propulsion matters now.
@@ -177,24 +185,27 @@ export default function PartnersPage() {
           </p>
         </div>
 
-        <div className="mt-4 grid gap-3 md:mt-5 md:grid-cols-2 md:gap-4">
+        <div className="mt-2.5 grid grid-cols-2 gap-2 sm:gap-3 md:mt-4 md:gap-4">
           {whyNowFacts.map((item) => (
             <article
               key={item.label}
-              className="flex flex-col justify-between rounded-sm border border-white/10 bg-graphite-card p-3.5 md:p-5"
+              className="flex min-w-0 flex-col justify-between rounded-sm border border-white/10 bg-graphite-card p-2.5 sm:p-3.5 md:p-4"
             >
               <div>
-                <p className="font-mono text-[1.0625rem] font-medium tracking-[-0.02em] text-blue-bright md:text-[1.25rem]">
+                <p className="font-mono text-[0.8125rem] font-medium leading-tight tracking-[-0.02em] text-blue-bright sm:text-[1.0625rem] md:text-[1.1875rem]">
                   {item.stat}
                 </p>
-                <h3 className="mt-0.5 text-[0.9375rem] font-medium leading-snug text-titanium-light md:text-[1rem]">
+                <h3 className="mt-0.5 text-[0.78rem] font-medium leading-tight text-titanium-light sm:text-[0.9375rem] md:text-[1rem]">
                   {item.label}
                 </h3>
-                <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-titanium md:text-[0.875rem]">
+                <p className="mt-1 text-[0.72rem] leading-[1.35] text-titanium sm:hidden">
+                  {item.shortBody}
+                </p>
+                <p className="mt-1 hidden text-[0.8125rem] leading-snug text-titanium sm:block md:text-[0.875rem]">
                   {item.body}
                 </p>
               </div>
-              <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 border-t border-white/[0.08] pt-2 font-mono text-[0.75rem] text-ice">
+              <div className="mt-1.5 flex flex-wrap gap-x-1.5 gap-y-0.5 border-t border-white/[0.08] pt-1.5 font-mono text-[0.6875rem] text-ice sm:gap-x-3 sm:text-[0.75rem] md:mt-2">
                 <span>Source:</span>
                 {item.sources.map((src) => (
                   <a
@@ -218,7 +229,7 @@ export default function PartnersPage() {
       </Section>
 
       {/* 3. What we are developing */}
-      <Section band="B" eyebrow="Programmes" compact>
+      <Section band="B" eyebrow="Programmes" compact className="[&>div]:py-5 md:[&>div]:py-8">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h2 className="type-h2 text-titanium-light">
             Three platforms under active development.
@@ -232,12 +243,12 @@ export default function PartnersPage() {
           </Link>
         </div>
 
-        <div className="mt-3 grid gap-2.5 md:mt-4 md:grid-cols-3 md:gap-4">
+        <div className="mt-2 grid gap-1.5 md:mt-4 md:grid-cols-3 md:gap-4">
           {programmes.map((p) => (
             <Link
               key={p.name}
               href={p.href}
-              className="group flex flex-col justify-between rounded-sm border border-white/10 bg-graphite-card p-3.5 transition-colors hover:border-white/25 md:p-5"
+              className="group flex flex-col justify-between rounded-sm border border-white/10 bg-graphite-card p-2.5 transition-colors hover:border-white/25 md:p-5"
             >
               <div>
                 <div className="flex items-baseline justify-between gap-2">
@@ -251,7 +262,7 @@ export default function PartnersPage() {
                 <p className="mt-0.5 font-mono text-[0.75rem] tracking-[0.05em] text-ice uppercase">
                   {p.badge}
                 </p>
-                <p className="mt-1.5 text-[0.8125rem] leading-snug text-titanium md:text-[0.875rem]">
+                <p className="mt-1 text-[0.78rem] leading-snug text-titanium md:mt-1.5 md:text-[0.875rem]">
                   {p.summary}
                 </p>
               </div>
@@ -265,17 +276,17 @@ export default function PartnersPage() {
       </Section>
 
       {/* 4. Development roadmap */}
-      <Section band="A" eyebrow="Development roadmap" compact>
+      <Section band="A" eyebrow="Development roadmap" compact className="[&>div]:py-5 md:[&>div]:py-8">
         <h2 className="type-h2 text-titanium-light">
           Engineering progression from design to evaluation.
         </h2>
 
-        <ol className="mt-4 divide-y divide-white/[0.08] rounded-sm border border-white/10 bg-graphite-card md:mt-5 md:grid md:grid-cols-5 md:gap-3 md:divide-y-0 md:border-0 md:bg-transparent">
+        <ol className="mt-3 divide-y divide-white/[0.08] rounded-sm border border-white/10 bg-graphite-card md:mt-5 md:grid md:grid-cols-5 md:gap-3 md:divide-y-0 md:border-0 md:bg-transparent">
           {roadmapSteps.map((s) => (
             <li
               key={s.step}
               className={
-                "flex flex-col px-3.5 py-2.5 md:rounded-sm md:border md:p-4 " +
+                "flex flex-col px-3 py-1.5 md:rounded-sm md:border md:p-4 " +
                 (s.active
                   ? "md:border-blue/40 md:bg-graphite-card"
                   : "md:border-white/10 md:bg-graphite-card/70")
@@ -302,7 +313,7 @@ export default function PartnersPage() {
               <h3 className="mt-2.5 hidden text-[0.9375rem] font-medium leading-snug text-titanium-light md:block">
                 {s.title}
               </h3>
-              <p className="mt-1 text-[0.8125rem] leading-snug text-titanium md:mt-1.5">
+              <p className="mt-0.5 text-[0.75rem] leading-snug text-titanium md:mt-1 md:text-[0.8125rem]">
                 {s.body}
               </p>
             </li>
@@ -315,30 +326,33 @@ export default function PartnersPage() {
       </Section>
 
       {/* 5. Collaboration tracks */}
-      <Section band="B" eyebrow="Collaborate with us" compact>
+      <Section band="B" eyebrow="Collaborate with us" compact className="[&>div]:py-5 md:[&>div]:py-8">
         <h2 className="type-h2 text-titanium-light">
           Who we are looking to work with.
         </h2>
 
-        <div className="mt-4 grid gap-3 md:mt-5 md:grid-cols-2 md:gap-4">
+        <div className="mt-2.5 grid grid-cols-2 gap-2 sm:gap-3 md:mt-4 md:gap-4">
           {tracks.map((t) => (
             <div
               key={t.title}
-              className="flex flex-col justify-between rounded-sm border border-white/10 bg-graphite-card p-3.5 md:p-5"
+              className="flex min-w-0 flex-col justify-between rounded-sm border border-white/10 bg-graphite-card p-2.5 sm:p-3.5 md:p-4"
             >
               <div>
                 <p className="eyebrow text-ice">{t.eyebrow}</p>
-                <h3 className="mt-1 text-[1.0625rem] font-medium tracking-[-0.015em] text-titanium-light md:text-[1.125rem]">
+                <h3 className="mt-0.5 text-[0.875rem] font-medium leading-tight tracking-[-0.015em] text-titanium-light sm:text-[1rem] md:text-[1.0625rem]">
                   {t.title}
                 </h3>
-                <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-titanium md:text-[0.875rem]">
+                <p className="mt-1 text-[0.72rem] leading-[1.35] text-titanium sm:hidden">
+                  {t.shortBody}
+                </p>
+                <p className="mt-1 hidden text-[0.8125rem] leading-snug text-titanium sm:block md:text-[0.875rem]">
                   {t.body}
                 </p>
               </div>
-              <div className="mt-2.5 border-t border-white/[0.08] pt-1.5 md:mt-4 md:pt-2.5">
+              <div className="mt-1.5 border-t border-white/[0.08] pt-1 md:mt-2.5 md:pt-1.5">
                 <Link
                   href={t.href}
-                  className="group inline-flex min-h-11 items-center gap-1.5 font-mono text-[0.8125rem] text-blue-bright transition-colors hover:text-titanium-light"
+                  className="group inline-flex min-h-11 items-center gap-1 font-mono text-[0.72rem] leading-tight text-blue-bright transition-colors hover:text-titanium-light sm:gap-1.5 sm:text-[0.8125rem]"
                 >
                   <span>{t.cta}</span>
                   <Arrow />

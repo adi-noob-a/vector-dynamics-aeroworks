@@ -31,4 +31,3 @@ export const founders: Founder[] = [
   },
 ];
 
-export const generalEnquiryEmail = "contact@vdaeroworks.com";

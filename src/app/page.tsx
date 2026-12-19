@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
   description:
     "Vector Dynamics Aeroworks is an Indian aerospace company developing mini jet engines (AS-100, AS-20) and engine control units for unmanned flight.",
   path: "/",
+  appendBrand: false,
 });
 
 const corePlatforms = [
@@ -138,7 +139,7 @@ export default function HomePage() {
                 />
               </div>
               <div className="flex min-w-0 flex-1 flex-col justify-center p-3 md:justify-start md:p-5">
-                <p className="truncate font-mono text-[0.6875rem] tracking-[0.04em] text-ice">
+                <p className="font-mono text-[0.6875rem] leading-tight tracking-[0.03em] text-ice text-pretty">
                   {p.caption}
                 </p>
                 <div className="mt-1 flex items-baseline justify-between gap-2 md:mt-2">

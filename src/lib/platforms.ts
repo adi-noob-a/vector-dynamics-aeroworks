@@ -1,6 +1,6 @@
 export type MatrixValueKind = "fact" | "figure" | "placeholder" | "status";
 
-export type PlatformColumn = {
+type PlatformColumn = {
   id: "as-100" | "as-20" | "ecu";
   code: string;
   name: string;

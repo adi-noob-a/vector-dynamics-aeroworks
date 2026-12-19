@@ -9,7 +9,6 @@ export function HeroBackground() {
         src={siteImages.heroBg.src}
         alt=""
         fill
-        priority
         fetchPriority="high"
         sizes="100vw"
         className="hidden object-cover object-[72%_center] md:block"
@@ -19,7 +18,6 @@ export function HeroBackground() {
         src={siteImages.heroBg.srcMobile}
         alt=""
         fill
-        priority
         fetchPriority="high"
         sizes="100vw"
         className="block object-cover object-[78%_center] md:hidden"

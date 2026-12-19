@@ -14,6 +14,7 @@ export function MediaPlate({
   sizes = "(min-width: 1024px) 50vw, 100vw",
   focal = "object-center",
   priority = false,
+  fetchPriority,
   unoptimized = false,
   fade = true,
   stamp,
@@ -33,6 +34,7 @@ export function MediaPlate({
   sizes?: string;
   focal?: string;
   priority?: boolean;
+  fetchPriority?: "high" | "low" | "auto";
   unoptimized?: boolean;
   fade?: boolean;
   stamp?: string;
@@ -40,14 +42,11 @@ export function MediaPlate({
   imgClassName?: string;
   className?: string;
 }) {
-  const isLight = band === "L";
-  const captionCls = isLight ? "text-ink-secondary" : "text-ice";
-
   return (
     <figure className={"min-w-0 " + className}>
       <div
         className={"media-plate relative w-full " + ratio + (maxHeight ? " " + maxHeight : "")}
-        data-fade={fade && !isLight ? "true" : "false"}
+        data-fade={fade ? "true" : "false"}
       >
         {unoptimized ? (
           <Image
@@ -57,6 +56,7 @@ export function MediaPlate({
             height={height}
             unoptimized
             priority={priority}
+            fetchPriority={fetchPriority}
             className={"block h-auto w-full " + imgClassName}
           />
         ) : (
@@ -66,6 +66,7 @@ export function MediaPlate({
             fill
             sizes={sizes}
             priority={priority}
+            fetchPriority={fetchPriority}
             className={"object-cover transition-transform duration-500 ease-out " + focal + " " + imgClassName}
           />
         )}
@@ -76,7 +77,7 @@ export function MediaPlate({
         ) : null}
       </div>
       {caption ? (
-        <figcaption className={"mt-2 truncate font-mono text-[0.75rem] leading-snug tracking-[0.02em] " + captionCls}>
+        <figcaption className="mt-2 font-mono text-[0.75rem] leading-snug tracking-[0.02em] text-ice text-pretty">
           {fig && subject ? fig + " · " + subject + " · " + caption : caption}
         </figcaption>
       ) : null}

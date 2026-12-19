@@ -140,7 +140,3 @@ export function FoundersSpread() {
   );
 }
 
-/** Kept as an unused export for backwards compatibility; not rendered on Home. */
-export function FoundersPreview() {
-  return <FoundersSpread />;
-}

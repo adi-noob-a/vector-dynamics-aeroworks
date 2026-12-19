@@ -44,6 +44,7 @@ export default function NotFound() {
               body={d.body}
               href={d.href}
               band="A"
+              asHeading="h2"
             />
           ))}
         </div>

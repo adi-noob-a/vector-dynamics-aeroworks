@@ -25,12 +25,9 @@ export function Logo({
       alt="Vector Dynamics Aeroworks"
       width={155}
       height={92}
+      loading={size === "header" ? "eager" : "lazy"}
       className={"block " + dims + " " + className}
       decoding="async"
     />
   );
-}
-
-export function LogoStacked({ className = "" }: { className?: string }) {
-  return <Logo size="brand" className={className} />;
 }
