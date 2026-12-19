@@ -19,19 +19,17 @@ export default function LegalPage() {
       />
 
       <article className="band-a">
-        <div className="container-x section-pad">
-          <div className="mx-auto max-w-[72ch] divide-y divide-white/[0.12] border-y border-white/[0.12]">
-            <section className="py-8">
-              <div className="flex items-baseline gap-4">
+        <div className="container-x pt-6 pb-8 lg:pt-7 lg:pb-10">
+          <div className="divide-y divide-white/[0.12] border-y border-white/[0.12] lg:grid lg:grid-cols-2 lg:gap-x-12 lg:divide-y-0 lg:border-t-0">
+            <section className="py-4 lg:border-t lg:border-white/[0.12] lg:py-4">
+              <div className="flex items-baseline gap-3">
                 <span className="mono-index text-blue">01</span>
                 <h2 className="type-h3 text-titanium-light">Company information</h2>
               </div>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-titanium">
+              <div className="mt-2 space-y-2 text-[0.9375rem] leading-[1.5] text-titanium lg:leading-[1.55]">
                 <p>{company.legalName} is a private limited company registered in India.</p>
                 <p>
-                  Business correspondence address:
-                  <br />
-                  {addressLines.join(", ")}
+                  Business correspondence address: {addressLines.join(", ")}
                 </p>
                 <p>
                   Email:{" "}
@@ -52,12 +50,12 @@ export default function LegalPage() {
               </div>
             </section>
 
-            <section className="py-8">
-              <div className="flex items-baseline gap-4">
+            <section className="py-4 lg:border-t lg:border-white/[0.12] lg:py-4">
+              <div className="flex items-baseline gap-3">
                 <span className="mono-index text-blue">02</span>
                 <h2 className="type-h3 text-titanium-light">Development status</h2>
               </div>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-titanium">
+              <div className="mt-2 space-y-2 text-[0.9375rem] leading-[1.5] text-titanium lg:leading-[1.55]">
                 <p>
                   The AS-100 and AS-20 engines are development programmes at the prototype stage. They are not
                   production-ready and are not offered for sale as production units. Our engine control unit offerings
@@ -71,12 +69,12 @@ export default function LegalPage() {
               </div>
             </section>
 
-            <section className="py-8">
-              <div className="flex items-baseline gap-4">
+            <section className="py-4 lg:border-t lg:border-white/[0.12] lg:py-4">
+              <div className="flex items-baseline gap-3">
                 <span className="mono-index text-blue">03</span>
                 <h2 className="type-h3 text-titanium-light">Imagery</h2>
               </div>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-titanium">
+              <div className="mt-2 space-y-2 text-[0.9375rem] leading-[1.5] text-titanium lg:leading-[1.55]">
                 <p>
                   All imagery on this website is illustrative. Images captioned &ldquo;Illustrative concept — not the
                   actual product&rdquo;, &ldquo;Illustrative imagery&rdquo; and the illustrative schematics are not
@@ -87,12 +85,12 @@ export default function LegalPage() {
               </div>
             </section>
 
-            <section className="py-8">
-              <div className="flex items-baseline gap-4">
+            <section className="py-4 lg:border-t lg:border-white/[0.12] lg:py-4">
+              <div className="flex items-baseline gap-3">
                 <span className="mono-index text-blue">04</span>
                 <h2 className="type-h3 text-titanium-light">Intellectual property</h2>
               </div>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-titanium">
+              <div className="mt-2 space-y-2 text-[0.9375rem] leading-[1.5] text-titanium lg:leading-[1.55]">
                 <p>
                   Intellectual property ownership and commercialisation arrangements for the products described on this
                   website are still being finalised. Nothing on this website should be read as a claim of ownership of
@@ -102,12 +100,12 @@ export default function LegalPage() {
               </div>
             </section>
 
-            <section className="py-8">
-              <div className="flex items-baseline gap-4">
+            <section className="py-4 lg:col-span-2 lg:border-t lg:border-white/[0.12] lg:py-4">
+              <div className="flex items-baseline gap-3">
                 <span className="mono-index text-blue">05</span>
                 <h2 className="type-h3 text-titanium-light">Terms of use</h2>
               </div>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-titanium">
+              <div className="mt-2 space-y-2 text-[0.9375rem] leading-[1.5] text-titanium lg:leading-[1.55]">
                 <p>
                   Information on this website is provided in good faith for general information and may change without
                   notice. To the extent permitted by law, we are not liable for any loss arising from reliance on it.

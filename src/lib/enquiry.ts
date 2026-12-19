@@ -4,6 +4,9 @@ export const enquiryTypes = [
   "AS-100",
   "AS-20",
   "ECU solutions",
+  "Investor enquiry",
+  "Academic collaboration",
+  "Government / defence enquiry",
   "Engineering collaboration",
   "Manufacturing partnership",
   "General enquiry",
@@ -30,6 +33,17 @@ export const productParamMap: Record<
   "ecu-custom": { enquiryType: "ECU solutions", product: productOptions[4] },
   ecu: { enquiryType: "ECU solutions", product: productOptions[2] },
   engineering: { enquiryType: "Engineering collaboration", product: productOptions[5] },
+};
+
+/** Maps the ?type= query parameter used by partner/stakeholder CTAs to form defaults. */
+export const typeParamMap: Record<
+  string,
+  { enquiryType: (typeof enquiryTypes)[number]; product: (typeof productOptions)[number] }
+> = {
+  investor: { enquiryType: "Investor enquiry", product: productOptions[5] },
+  academic: { enquiryType: "Academic collaboration", product: productOptions[5] },
+  government: { enquiryType: "Government / defence enquiry", product: productOptions[5] },
+  manufacturing: { enquiryType: "Manufacturing partnership", product: productOptions[5] },
 };
 
 export const enquirySchema = z.object({

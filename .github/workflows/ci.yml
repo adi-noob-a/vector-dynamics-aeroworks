@@ -43,8 +43,8 @@ jobs:
 
       - name: Brand/compliance guard
         run: |
-          if grep -rniI "leipzig" src/ public/; then
-            echo "::error::Disallowed brand reference found in src/ or public/ (see matches above)."
+          if grep -rniIE "leipzig|gr180|gerald rutten|open[- ]source|united kingdom|subham" src/ public/; then
+            echo "::error::Disallowed brand or internal reference found in src/ or public/ (see matches above)."
             exit 1
           fi
           echo "Brand/compliance guard passed."

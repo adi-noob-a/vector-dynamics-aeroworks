@@ -10,7 +10,7 @@ import { addressLines, company } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Contact and enquiries",
   description:
-    "Enquire about the AS-100 and AS-20 mini jet engine programmes, engine control units or engineering collaboration with Vector Dynamics Aeroworks.",
+    "Enquire about AS-100 and AS-20 mini jet engines, engine control units, investment, academic collaboration, government engagement or manufacturing partnerships with Vector Dynamics Aeroworks.",
   path: "/contact",
 });
 
@@ -23,7 +23,7 @@ export default function ContactPage() {
         compact
         label="Contact"
         title="Make an enquiry."
-        lead="For UAV manufacturers, aerospace OEMs, propulsion developers and engineering teams. Tell us what you are building and what you need."
+        lead="For UAV manufacturers, aerospace OEMs, investors, academic institutions, government bodies and manufacturing partners. Tell us what you are working on and how we can collaborate."
       />
 
       <Section band="A" compact>

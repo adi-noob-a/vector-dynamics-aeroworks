@@ -42,6 +42,7 @@ export default function EnginesPage() {
                 maxHeight="max-h-[165px] md:max-h-[180px]"
                 sizes="(min-width: 768px) 48vw, 100vw"
                 priority={e.slug === "as-100"}
+                fetchPriority={e.slug === "as-100" ? "high" : undefined}
                 band="A"
               />
 
