@@ -175,7 +175,7 @@ export default function PartnersPage() {
       />
 
       {/* 2. Why now */}
-      <Section band="A" eyebrow="Why now" compact className="[&>div]:py-5 md:[&>div]:py-8">
+      <Section band="A" eyebrow="Why now" compact className="[&>div]:py-4 md:[&>div]:py-8">
         <div className="max-w-[52rem]">
           <h2 className="type-h2 text-titanium-light">
             Why indigenous small jet propulsion matters now.
@@ -205,7 +205,7 @@ export default function PartnersPage() {
                   {item.body}
                 </p>
               </div>
-              <div className="mt-1.5 flex flex-wrap gap-x-1.5 gap-y-0.5 border-t border-white/[0.08] pt-1.5 font-mono text-[0.6875rem] text-ice sm:gap-x-3 sm:text-[0.75rem] md:mt-2">
+              <div className="mt-1.5 -mb-2 flex flex-wrap items-center gap-x-2 gap-y-0 border-t border-white/[0.08] pt-0.5 font-mono text-[0.6875rem] text-ice sm:gap-x-3 sm:text-[0.75rem] md:mt-2">
                 <span>Source:</span>
                 {item.sources.map((src) => (
                   <a
@@ -213,7 +213,7 @@ export default function PartnersPage() {
                     href={src.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-titanium underline decoration-white/25 underline-offset-4 transition-colors hover:text-blue-bright hover:decoration-blue-bright"
+                    className="inline-flex min-h-11 items-center text-titanium underline decoration-white/25 underline-offset-4 transition-colors hover:text-blue-bright hover:decoration-blue-bright"
                   >
                     {src.label}
                   </a>
@@ -229,7 +229,7 @@ export default function PartnersPage() {
       </Section>
 
       {/* 3. What we are developing */}
-      <Section band="B" eyebrow="Programmes" compact className="[&>div]:py-5 md:[&>div]:py-8">
+      <Section band="B" eyebrow="Programmes" compact className="[&>div]:py-4 md:[&>div]:py-8">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h2 className="type-h2 text-titanium-light">
             Three platforms under active development.
@@ -276,7 +276,7 @@ export default function PartnersPage() {
       </Section>
 
       {/* 4. Development roadmap */}
-      <Section band="A" eyebrow="Development roadmap" compact className="[&>div]:py-5 md:[&>div]:py-8">
+      <Section band="A" eyebrow="Development roadmap" compact className="[&>div]:py-4 md:[&>div]:py-8">
         <h2 className="type-h2 text-titanium-light">
           Engineering progression from design to evaluation.
         </h2>
@@ -326,7 +326,7 @@ export default function PartnersPage() {
       </Section>
 
       {/* 5. Collaboration tracks */}
-      <Section band="B" eyebrow="Collaborate with us" compact className="[&>div]:py-5 md:[&>div]:py-8">
+      <Section band="B" eyebrow="Collaborate with us" compact className="[&>div]:py-4 md:[&>div]:py-8">
         <h2 className="type-h2 text-titanium-light">
           Who we are looking to work with.
         </h2>
