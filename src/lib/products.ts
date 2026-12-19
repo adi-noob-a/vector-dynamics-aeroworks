@@ -1,10 +1,10 @@
 export type MediaKind = "illustrative" | "cad-render" | "prototype-photo";
 
 /**
- * Product imagery registry. Every product currently points at a brand-kit
- * illustrative visual (kind: "illustrative"). When real CAD renders or prototype
+ * Product imagery registry. Every product currently points at an illustrative
+ * studio concept (kind: "illustrative"). When real CAD renders or prototype
  * photographs arrive, replace src/alt and set kind to "cad-render" or
- * "prototype-photo" - the caption changes automatically. See README.
+ * "prototype-photo" — the caption changes automatically.
  */
 export type ProductMedia = {
   src: string;
@@ -31,8 +31,11 @@ export const mediaCaptions: Record<MediaKind, { label: string; note: string }> =
 
 export type Engine = {
   slug: "as-100" | "as-20";
+  code: string;
+  fig: string;
   name: string;
   thrustClass: string;
+  intendedFor: string;
   headline: string;
   summary: string;
   intro: string[];
@@ -43,8 +46,11 @@ export type Engine = {
 export const engines: Engine[] = [
   {
     slug: "as-100",
+    code: "01",
+    fig: "FIG. 02",
     name: "AS-100",
     thrustClass: "1,000 N",
+    intendedFor: "Multiple aircraft and propulsion applications, including unmanned aircraft",
     headline: "A 1,000 N class mini jet engine programme.",
     summary:
       "Our larger mini jet engine development programme, aimed at a range of aircraft and propulsion applications.",
@@ -68,16 +74,19 @@ export const engines: Engine[] = [
     ],
     media: {
       src: "/images/as100-illustrative.webp",
-      alt: "Illustrative concept of a small turbojet engine (AS-100 programme)",
+      alt: "Illustrative concept of a compact turbojet engine (AS-100 programme)",
       kind: "illustrative",
-      width: 1280,
-      height: 720,
+      width: 1600,
+      height: 1200,
     },
   },
   {
     slug: "as-20",
+    code: "02",
+    fig: "FIG. 03",
     name: "AS-20",
     thrustClass: "190 N",
+    intendedFor: "Smaller UAVs; UAV and drone manufacturers",
     headline: "A 190 N class mini jet engine for smaller UAVs.",
     summary: "A compact mini jet engine development programme intended for smaller unmanned aerial vehicles.",
     intro: [
@@ -96,10 +105,10 @@ export const engines: Engine[] = [
     ],
     media: {
       src: "/images/as20-illustrative.webp",
-      alt: "Illustrative concept of a compact turbojet engine (AS-20 programme)",
+      alt: "Illustrative concept of a compact turbojet engine for smaller UAVs (AS-20 programme)",
       kind: "illustrative",
-      width: 1280,
-      height: 720,
+      width: 1600,
+      height: 1200,
     },
   },
 ];
@@ -146,31 +155,30 @@ export const ecuOfferings = [
   },
 ] as const;
 
-/** Site imagery registry (brand kit). Alt text and captions follow MANIFEST.md exactly. */
 export type SiteImage = { src: string; alt: string; width: number; height: number; caption?: string };
 
 export const siteImages = {
   heroBg: {
     src: "/images/hero-bg.webp",
     srcMobile: "/images/hero-bg-1280.webp",
-    alt: "Close-up of titanium turbine blades in dark blue light (illustrative)",
+    alt: "Illustrative studio backdrop of a machined micro-turbojet intake cowling and compressor rotor blades against a midnight-navy background",
     width: 1920,
     height: 1080,
     caption: "Illustrative imagery",
   },
   ecu: {
     src: "/images/ecu-illustrative.webp",
-    alt: "Illustrative concept of an engine control unit and its circuit board",
-    width: 1280,
-    height: 720,
+    alt: "Illustrative concept of a ruggedised aerospace engine control unit enclosure with cooling fins and circular multi-pin connectors",
+    width: 1600,
+    height: 1200,
     caption: "Illustrative concept — not the actual product",
   },
-  engineSchematic: {
-    src: "/images/engine-schematic.svg",
-    alt: "Generic single-spool turbojet architecture schematic: inlet, compressor, combustor, turbine, exhaust nozzle",
-    width: 1600,
-    height: 720,
-    caption: "Illustrative schematic — generic architecture, not a product drawing",
+  propulsionArchitecture: {
+    src: "/images/propulsion-architecture.svg",
+    alt: "Architectural schematic of a single-spool turbojet gas path (Intake, Compressor, Combustor, Turbine, Exhaust) coupled to a closed-loop Engine Control Unit for sensing, control logic, and actuation",
+    width: 1200,
+    height: 560,
+    caption: "Illustrative engineering schematic — generic propulsion architecture, not a product drawing",
   },
   ecuArchitecture: {
     src: "/images/ecu-architecture.svg",
@@ -181,16 +189,16 @@ export const siteImages = {
   },
   machining: {
     src: "/images/rd-machining.webp",
-    alt: "Precision machining of a turbine wheel (illustrative)",
-    width: 1280,
-    height: 720,
+    alt: "Illustrative imagery of precision machining of a turbine impeller rotor on a rotary fixture",
+    width: 1600,
+    height: 1066,
     caption: "Illustrative imagery",
   },
   airflow: {
     src: "/images/rd-airflow.webp",
-    alt: "Abstract airflow streamlines through a ring-shaped turbine geometry (illustrative)",
-    width: 1280,
-    height: 720,
+    alt: "Illustrative dark-field aerodynamic streamline visualization around a micro-turbojet intake profile",
+    width: 1600,
+    height: 1066,
     caption: "Illustrative imagery — abstract visualisation, not simulation or test data",
   },
   visionSky: {
@@ -200,8 +208,4 @@ export const siteImages = {
     height: 1080,
     caption: "Illustrative imagery",
   },
-} as const;
-
-export const bg = {
-  titanium: { src: "/images/bg-titanium.webp" },
 } as const;

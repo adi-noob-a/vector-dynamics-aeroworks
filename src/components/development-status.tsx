@@ -1,32 +1,95 @@
 const stages = [
-  { title: "Prototype development", note: "Current stage", current: true },
-  { title: "Validation testing", note: "Upcoming", current: false },
-  { title: "Specification release", note: "Upcoming", current: false },
-  { title: "Customer evaluation", note: "Upcoming", current: false },
-];
+  { index: "01", title: "Prototype development", note: "Current stage", current: true },
+  { index: "02", title: "Validation testing", note: "Upcoming", current: false },
+  { index: "03", title: "Specification release", note: "Upcoming", current: false },
+  { index: "04", title: "Customer evaluation", note: "Upcoming", current: false },
+] as const;
 
 export function DevelopmentStatus({ name }: { name: string }) {
   return (
     <div>
-      <ol className="grid gap-px overflow-hidden border border-white/[0.08] bg-white/[0.08] sm:grid-cols-4">
-        {stages.map((s, i) => (
+      {/* Desktop horizontal ruled stage line */}
+      <ol className="hidden grid-cols-4 md:grid">
+        {stages.map((s) => (
           <li
             key={s.title}
-            className={"relative bg-midnight p-6 " + (s.current ? "bg-gradient-to-b from-navy-2 to-midnight" : "")}
             aria-current={s.current ? "step" : undefined}
+            className="relative border-t border-white/[0.16] pt-8 pr-6"
           >
-            {s.current ? <span className="absolute inset-x-0 top-0 h-0.5 bg-electric" aria-hidden="true" /> : null}
-            <span className="font-mono text-[0.7rem] text-muted">{"0" + (i + 1)}</span>
-            <p className={"mt-4 font-medium " + (s.current ? "text-silver" : "text-titanium/70")}>{s.title}</p>
-            <p className={"mt-1 font-mono text-[0.68rem] tracking-[0.14em] uppercase " + (s.current ? "text-electric-soft" : "text-muted")}>
+            {/* Square node sitting on the hairline */}
+            <span
+              aria-hidden="true"
+              className={
+                "absolute -top-[6px] left-0 block h-[11px] w-[11px] border " +
+                (s.current
+                  ? "border-blue bg-blue"
+                  : "border-white/40 bg-midnight")
+              }
+            />
+            <span className={"mono-index block " + (s.current ? "text-blue" : "text-ice")}>
+              {s.index}
+            </span>
+            <p className={"mt-3 text-lg font-medium " + (s.current ? "text-titanium-light" : "text-titanium")}>
+              {s.title}
+            </p>
+            <p
+              className={
+                "mt-1.5 font-mono text-[0.72rem] tracking-[0.12em] uppercase " +
+                (s.current ? "text-blue-bright" : "text-ice")
+              }
+            >
               {s.note}
             </p>
           </li>
         ))}
       </ol>
-      <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted">
-        {name} is currently in prototype development and is not available as a production unit. Later stages are
-        shown as our intended path, not as commitments to dates.
+
+      {/* Mobile vertical ruled stage line */}
+      <ol className="space-y-0 md:hidden">
+        {stages.map((s, i) => (
+          <li
+            key={s.title}
+            aria-current={s.current ? "step" : undefined}
+            className="relative flex gap-5 pb-7 last:pb-0"
+          >
+            {i < stages.length - 1 ? (
+              <span
+                aria-hidden="true"
+                className="absolute top-3 bottom-0 left-[5px] w-px bg-white/[0.16]"
+              />
+            ) : null}
+            <span
+              aria-hidden="true"
+              className={
+                "relative z-10 mt-1.5 block h-[11px] w-[11px] shrink-0 border " +
+                (s.current ? "border-blue bg-blue" : "border-white/40 bg-midnight")
+              }
+            />
+            <div className="flex-1 border-b border-white/[0.08] pb-5 last:border-b-0">
+              <div className="flex items-center justify-between gap-3">
+                <span className={"mono-index " + (s.current ? "text-blue" : "text-ice")}>
+                  {s.index}
+                </span>
+                <span
+                  className={
+                    "font-mono text-[0.6875rem] tracking-[0.12em] uppercase " +
+                    (s.current ? "text-blue-bright" : "text-ice")
+                  }
+                >
+                  {s.note}
+                </span>
+              </div>
+              <p className={"mt-2 text-lg font-medium " + (s.current ? "text-titanium-light" : "text-titanium")}>
+                {s.title}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <p className="mt-8 max-w-[66ch] text-sm leading-relaxed text-ice">
+        {name} is currently in prototype development and is not available as a production unit. Later stages are shown
+        as our intended path, not as commitments to dates.
       </p>
     </div>
   );

@@ -1,255 +1,369 @@
 import Image from "next/image";
 import Link from "next/link";
+import { DossierRule } from "@/components/dossier-rule";
+import { EngagementPath } from "@/components/engagement-path";
+import { FoundersPreview } from "@/components/founders";
 import { HeroCopy } from "@/components/hero";
 import { HeroBackground } from "@/components/hero-background";
-import { ThrustStrip } from "@/components/thrust-strip";
+import { IndexRow } from "@/components/index-row";
+import { MediaPlate } from "@/components/media-plate";
+import { PlatformMatrix } from "@/components/platform-matrix";
 import { Reveal } from "@/components/reveal";
-import { Arrow, ButtonLink, CtaBand, SectionHeading, StatusPill } from "@/components/ui";
-import { Caption, Figure, ProductMedia } from "@/components/product-media";
-import { ecuOfferings, engines, siteImages } from "@/lib/products";
-
-const capabilities = [
-  { title: "Gas turbine development", body: "We are building our cycle, turbomachinery and combustion design work for compact jet engines." },
-  { title: "Mechanical design", body: "Our development approach includes rotating assemblies, casings and structures designed with manufacture in mind." },
-  { title: "Control electronics", body: "We are developing engine control hardware and firmware alongside the engines." },
-  { title: "Integration support", body: "We intend to work with platform teams on how propulsion fits their airframe." },
-];
+import { Section } from "@/components/section";
+import { StatusStamp } from "@/components/status-stamp";
+import { Arrow, CtaBand } from "@/components/ui";
+import { ecuOfferings, engines, mediaCaptions, siteImages } from "@/lib/products";
 
 const approach = [
   { step: "01", title: "Model", body: "Design decisions start with analysis, not assumptions." },
   { step: "02", title: "Build", body: "Prototype hardware to test what the models predict." },
   { step: "03", title: "Measure", body: "Our approach includes instrumented testing as prototypes progress." },
   { step: "04", title: "Publish", body: "Specifications released only after they are measured and validated." },
-];
+] as const;
+
+const visionProgression = [
+  {
+    index: "01",
+    title: "Engines",
+    stage: "Where we are now",
+    body: "Mini jet engine development programmes (AS-100 and AS-20) and matched engine control units at the prototype stage.",
+    current: true,
+  },
+  {
+    index: "02",
+    title: "Propulsion systems",
+    stage: "Long-term vision",
+    body: "Integrated propulsion systems pairing indigenous gas turbine hardware, control electronics and airframe integration.",
+    current: false,
+  },
+  {
+    index: "03",
+    title: "Complete Indian-made drones",
+    stage: "Long-term ambition",
+    body: "Moving from propulsion towards complete indigenous unmanned aircraft, built from the hardest subsystem outward.",
+    current: false,
+  },
+] as const;
 
 export default function Home() {
   return (
     <>
-      {/* HERO */}
-      <section className="relative isolate overflow-hidden">
+      {/* HERO (Band A) */}
+      <section className="band-a relative isolate overflow-hidden">
         <HeroBackground />
         <HeroCopy />
-        <div className="container-x relative pb-16 lg:absolute lg:inset-x-0 lg:bottom-16 lg:pb-0">
-          <ThrustStrip className="lg:ml-auto lg:max-w-[38rem]" />
-        </div>
-        <p className="absolute right-[clamp(1.25rem,4vw,3rem)] bottom-4 font-mono text-[0.75rem] tracking-[0.04em] text-ice">
-          {siteImages.heroBg.caption}
-        </p>
       </section>
 
-      {/* PHILOSOPHY STRIP */}
-      <section aria-label="Our philosophy" className="border-b border-white/[0.06] bg-navy">
-        <div className="container-x grid gap-px py-0 sm:grid-cols-3">
-          {["Big vision.", "Precise engineering.", "Honest product claims."].map((t, i) => (
-            <p
-              key={t}
-              className={
-                "display py-7 text-lg font-medium sm:py-9 sm:text-xl " +
-                (i > 0 ? "border-t border-white/[0.06] sm:border-t-0 sm:border-l sm:pl-8" : "")
-              }
-            >
-              <span className="mr-3 font-mono text-xs text-blue">{"0" + (i + 1)}</span>
-              {t}
+      {/* § 01 Platforms at a glance (Band L — Titanium light) */}
+      <Section
+        id="platforms"
+        band="L"
+        index="01"
+        label="Platforms at a glance"
+        meta="Published information only"
+      >
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-3">
+            <p className="dossier-label text-ink-secondary">AS-100 · AS-20 · ECU</p>
+            <h2 className="type-h2 mt-3 text-ink">Three platforms. One engineering effort.</h2>
+          </div>
+          <div className="lg:col-span-9">
+            <PlatformMatrix tone="light" showDetailLink />
+          </div>
+        </div>
+      </Section>
+
+      {/* § 02 Engine programmes (Band A) */}
+      <Section
+        band="A"
+        index="02"
+        label="Engine programmes"
+        meta="VDA · Propulsion"
+      >
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="type-h2 text-titanium-light">Two mini jet engines. One clear purpose.</h2>
+          </div>
+          <div className="lg:col-span-8 lg:flex lg:items-end">
+            <p className="type-lead max-w-[58ch] text-titanium">
+              AS-100 and AS-20 are mini jet engine development programmes for unmanned flight. Both are in prototype
+              development, and we say so plainly.
             </p>
-          ))}
+          </div>
         </div>
-      </section>
 
-      {/* ENGINES */}
-      <section className="container-x py-20 md:py-28">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Engine programmes"
-            title="Two mini jet engines. One clear purpose."
-            lead="AS-100 and AS-20 are mini jet engine development programmes for unmanned flight. Both are in prototype development, and we say so plainly."
-          />
-        </Reveal>
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          {engines.map((e, i) => (
-            <Reveal key={e.slug} delay={i * 0.1}>
-              <article className="group relative flex h-full flex-col border border-line bg-navy-2 p-6 transition-colors hover:border-blue/50 md:p-8">
-                <span className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-blue transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true" />
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <h3 className="display text-4xl font-semibold md:text-5xl">
-                      <Link href={"/engines/" + e.slug} className="after:absolute after:inset-0 after:content-['']">
+        <div className="mt-14 divide-y divide-white/[0.12] border-y border-white/[0.12]">
+          {engines.map((e, i) => {
+            const mediaCaption = mediaCaptions[e.media.kind].note;
+            const mirrored = i % 2 === 1;
+            return (
+              <Reveal key={e.slug}>
+                <article className="group relative grid gap-8 py-12 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-16">
+                  <div className={mirrored ? "lg:order-2 lg:col-span-7" : "lg:col-span-7"}>
+                    <MediaPlate
+                      src={e.media.src}
+                      alt={e.media.alt}
+                      width={e.media.width}
+                      height={e.media.height}
+                      fig={e.fig}
+                      subject={e.name}
+                      caption={mediaCaption}
+                      ratio="aspect-[4/3]"
+                      sizes="(min-width: 1024px) 58vw, 100vw"
+                      band="A"
+                      imgClassName="group-hover:scale-[1.015]"
+                    />
+                  </div>
+
+                  <div className={mirrored ? "lg:order-1 lg:col-span-5" : "lg:col-span-5"}>
+                    <span className="mono-index text-blue">{e.code}</span>
+                    <h3 className="type-programme mt-3 text-titanium-light lg:text-[5.5rem]">
+                      <Link
+                        href={"/engines/" + e.slug}
+                        className="after:absolute after:inset-0 focus-visible:outline-none"
+                      >
                         {e.name}
                       </Link>
                     </h3>
-                    <p className="mt-3 font-mono text-sm text-ice">{e.thrustClass} thrust class</p>
-                  </div>
-                  <StatusPill />
-                </div>
-                <div className="my-7">
-                  <ProductMedia engine={e} sizes="(min-width: 1024px) 560px, 100vw" />
-                </div>
-                <p className="text-muted">{e.summary}</p>
-                <div className="mt-8 flex items-center justify-end border-t border-white/[0.06] pt-6">
-                  <span className="inline-flex items-center gap-2 text-sm font-medium text-silver">
-                    View programme <Arrow />
-                  </span>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* ECU */}
-      <section className="relative border-y border-white/[0.06] bg-navy">
-        <div className="container-x grid gap-14 py-20 md:py-28 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
-            <SectionHeading
-              eyebrow="Engine control systems"
-              title="The intelligence behind the engine."
-              lead="An engine is only as good as the system that controls it. We develop engine control units for our own programmes and for propulsion developers who need control electronics matched to their engines."
-            />
-            <figure className="mt-10">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-line bg-midnight">
-                <Image
-                  src={siteImages.ecu.src}
-                  alt={siteImages.ecu.alt}
-                  fill
-                  sizes="(min-width: 1024px) 460px, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="mt-3">
-                <Caption>{siteImages.ecu.caption}</Caption>
-              </figcaption>
-            </figure>
-            <ButtonLink href="/ecu" variant="ghost" className="mt-8">
-              Engine control units
-            </ButtonLink>
-          </Reveal>
-          <div className="lg:col-span-7">
-            <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-              {ecuOfferings.map((o, i) => (
-                <Reveal as="li" key={o.id} delay={i * 0.08} className="grid gap-3 py-8 sm:grid-cols-[4rem_1fr]">
-                    <span className="font-mono text-sm text-blue">{o.index}</span>
-                    <div>
-                      <h3 className="display text-xl font-medium">{o.title}</h3>
-                      <p className="mt-3 text-muted">{o.body}</p>
+                    <div className="mt-4 flex flex-wrap items-baseline gap-3">
+                      <span className="font-mono text-[1.875rem] font-medium tracking-[-0.03em] text-titanium-light tabular-nums lg:text-[2.25rem]">
+                        {e.thrustClass}
+                      </span>
+                      <span className="dossier-label text-ice">Thrust class</span>
                     </div>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* CAPABILITIES */}
-      <section className="container-x py-20 md:py-28">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-          <Reveal className="lg:col-span-6">
-            <SectionHeading
-              eyebrow="Engineering approach"
-              title="Propulsion and control, developed together."
-              lead="Our work spans the engine and the electronics that run it, so the two are designed to work together from the start."
-            />
-          </Reveal>
-          <Reveal className="lg:col-span-6" delay={0.1}>
-            <Figure image={siteImages.machining} aspect="aspect-[16/9]" sizes="(min-width: 1024px) 560px, 100vw" />
-          </Reveal>
-        </div>
-        <div className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {capabilities.map((c, i) => (
-            <Reveal key={c.title} delay={i * 0.06} className="bg-midnight">
-              <div className="h-full p-8">
-                <span className="font-mono text-xs text-muted">{"0" + (i + 1)}</span>
-                <h3 className="display mt-6 text-lg font-medium">{c.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{c.body}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-        <div className="mt-10">
-          <ButtonLink href="/engineering" variant="ghost">
-            Our engineering
-          </ButtonLink>
-        </div>
-      </section>
-
-      {/* R&D APPROACH */}
-      <section className="border-y border-white/[0.06] bg-navy">
-        <div className="container-x py-20 md:py-28">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-            <Reveal className="lg:col-span-6">
-              <SectionHeading
-                eyebrow="R&D approach"
-                title="We publish what we have measured. Nothing more."
-                lead="You will not find invented figures on this website. Performance data is released as each programme moves through validation."
-              />
-            </Reveal>
-            <Reveal className="lg:col-span-6" delay={0.1}>
-              <Figure image={siteImages.airflow} aspect="aspect-[16/9]" sizes="(min-width: 1024px) 560px, 100vw" />
-            </Reveal>
-          </div>
-          <ol className="mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
-            {approach.map((a, i) => (
-              <Reveal as="li" key={a.step} delay={i * 0.08} className="relative border-t border-white/15 pt-8">
-                  <span className="absolute -top-px left-0 h-px w-12 bg-blue" aria-hidden="true" />
-                  <span className="font-mono text-xs text-blue">{a.step}</span>
-                  <h3 className="display mt-4 text-2xl font-medium">{a.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">{a.body}</p>
+                    <div className="mt-5">
+                      <StatusStamp label="Prototype · In development" band="A" />
+                    </div>
+                    <p className="mt-6 max-w-[44ch] text-base leading-relaxed text-titanium">{e.summary}</p>
+                    <span className="mt-7 inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-titanium-light underline decoration-white/30 underline-offset-4 transition-colors group-hover:text-blue-bright group-hover:decoration-blue-bright">
+                      <span>View {e.name} programme</span>
+                      <Arrow />
+                    </span>
+                  </div>
+                </article>
               </Reveal>
-            ))}
-          </ol>
+            );
+          })}
         </div>
-      </section>
+      </Section>
 
-      {/* VISION */}
-      <section className="relative isolate overflow-hidden">
+      {/* § 03 Engine control (Band B) */}
+      <Section
+        band="B"
+        index="03"
+        label="Engine control units"
+        meta="Matched control electronics"
+      >
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <h2 className="type-h2 text-titanium-light">Engine control, matched to the engine.</h2>
+            <p className="type-lead mt-5 max-w-[46ch] text-titanium">
+              We are developing engine control units for our own engine programmes and for propulsion developers —
+              engine-specific, configurable or custom.
+            </p>
+            <div className="mt-8">
+              <MediaPlate
+                src={siteImages.ecu.src}
+                alt={siteImages.ecu.alt}
+                width={siteImages.ecu.width}
+                height={siteImages.ecu.height}
+                fig="FIG. 04"
+                subject="ECU"
+                caption={siteImages.ecu.caption}
+                ratio="aspect-[4/3]"
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                band="B"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="border-b border-white/[0.12]">
+              {ecuOfferings.map((o) => (
+                <IndexRow
+                  key={o.id}
+                  index={o.index}
+                  title={o.title}
+                  body={o.body}
+                  href={"/ecu#" + o.id}
+                  meta={<span className="dossier-label text-ice">In development</span>}
+                  band="B"
+                />
+              ))}
+            </div>
+            <div className="mt-8">
+              <Link
+                href="/ecu"
+                className="group inline-flex min-h-11 items-center gap-2 text-base font-medium text-titanium-light underline decoration-white/30 underline-offset-4 transition-colors hover:text-blue-bright hover:decoration-blue-bright"
+              >
+                <span>Explore engine control units</span>
+                <Arrow />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* § 04 Engagement (Band A) */}
+      <Section
+        id="engagement"
+        band="A"
+        index="04"
+        label="How to engage"
+        meta="B2B Technical Discussion"
+      >
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="type-h2 text-titanium-light">
+              From technical requirement to prototype discussion.
+            </h2>
+            <p className="type-lead mt-5 max-w-[44ch] text-titanium">
+              Enquiries are handled directly by our team. There is no online ordering; every engagement starts with a
+              technical conversation.
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            <EngagementPath band="A" />
+          </div>
+        </div>
+      </Section>
+
+      {/* § 05 Engineering approach (Band B) */}
+      <Section
+        band="B"
+        index="05"
+        label="Engineering"
+        meta="Propulsion & control as one system"
+      >
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="lg:col-span-6">
+            <h2 className="type-h2 text-titanium-light">
+              Propulsion and control, developed together.
+            </h2>
+            <p className="type-lead mt-5 max-w-[50ch] text-titanium">
+              Compact jet engines leave little room for error. Our development approach treats the gas turbine and the
+              control electronics that run it as one system.
+            </p>
+            <p className="dossier-label mt-6 border-t border-white/[0.12] pt-5 text-blue-bright">
+              Big vision · Precise engineering · Honest product claims
+            </p>
+            <div className="mt-6">
+              <Link
+                href="/engineering"
+                className="group inline-flex min-h-11 items-center gap-2 text-base font-medium text-titanium-light underline decoration-white/30 underline-offset-4 transition-colors hover:text-blue-bright hover:decoration-blue-bright"
+              >
+                <span>Our engineering</span>
+                <Arrow />
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <MediaPlate
+              src={siteImages.machining.src}
+              alt={siteImages.machining.alt}
+              width={siteImages.machining.width}
+              height={siteImages.machining.height}
+              fig="FIG. 05"
+              caption={siteImages.machining.caption}
+              ratio="aspect-[3/2]"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              band="B"
+            />
+          </div>
+        </div>
+
+        <ol className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {approach.map((item) => (
+            <li key={item.step} className="relative border-t border-white/[0.16] pt-6">
+              <span className="absolute -top-px left-0 h-px w-12 bg-blue-bright" aria-hidden="true" />
+              <span className="mono-index text-blue-bright">{item.step}</span>
+              <h3 className="type-h3 mt-4 text-titanium-light">{item.title}</h3>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-titanium">{item.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* § 06 Founders (Band L — Titanium light) */}
+      <Section
+        id="founders"
+        band="L"
+        index="06"
+        label="Founders"
+        meta="Vector Dynamics Aeroworks Private Limited"
+      >
+        <FoundersPreview />
+      </Section>
+
+      {/* § 07 Vision (Band A with vision sky image + scrim) */}
+      <section className="band-a relative isolate overflow-hidden">
         <Image
           src={siteImages.visionSky.src}
           alt=""
           fill
           sizes="100vw"
-          className="-z-10 object-cover object-right opacity-70"
+          className="-z-20 object-cover object-right opacity-55"
         />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(5,11,22,0.95),rgba(5,11,22,0.7)_60%,rgba(5,11,22,0.45))]" aria-hidden="true" />
-        <div className="container-x relative grid gap-16 py-20 md:py-28 lg:grid-cols-2 lg:items-center">
-          <Reveal>
-            <p className="eyebrow">Indian aerospace vision</p>
-            <h2 className="display mt-5 text-3xl leading-[1.12] font-medium md:text-5xl">
-              Built in India, for the future of Indian flight.
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-titanium">
-              We want to contribute to India&rsquo;s indigenous aerospace capabilities: first through propulsion
-              and engine control, and in the long term through complete Indian-made drones.
-            </p>
-            <ButtonLink href="/about" variant="ghost" className="mt-10">
-              About the company
-            </ButtonLink>
-            <Caption className="mt-8">{siteImages.visionSky.caption}</Caption>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <ol className="relative space-y-0 border-l border-white/15 pl-8">
-              {[
-                { t: "Engines", d: "Mini jet engine programmes: AS-100 and AS-20.", now: true },
-                { t: "Propulsion systems", d: "Engines and control units delivered as integrated propulsion.", now: false },
-                { t: "Complete Indian-made drones", d: "Our long-term ambition.", now: false },
-              ].map((s) => (
-                <li key={s.t} className="relative pb-10 last:pb-0">
-                  <span
-                    className={
-                      "absolute top-1.5 -left-[2.3rem] h-3 w-3 rounded-full border " +
-                      (s.now ? "border-blue bg-blue" : "border-white/30 bg-midnight")
-                    }
-                    aria-hidden="true"
-                  />
-                  <p className="font-mono text-[0.68rem] tracking-[0.14em] text-ice uppercase">
-                    {s.now ? "Where we are now" : "Long-term vision"}
+        <div
+          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(5,11,22,0.96)_0%,rgba(5,11,22,0.82)_55%,rgba(5,11,22,0.58)_100%)]"
+          aria-hidden="true"
+        />
+        <DossierRule
+          index="07"
+          label="Indian aerospace vision"
+          meta="Long-term direction"
+          band="A"
+        />
+        <div className="container-x section-pad">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-6">
+              <h2 className="type-h2 text-titanium-light">
+                Built in India, for the future of Indian flight.
+              </h2>
+              <p className="type-lead mt-6 max-w-[50ch] text-titanium">
+                Engines come first. Over time we aim to offer integrated propulsion systems and, in the long term,
+                complete Indian-made drones. This is our ambition, not a claim about where we are today.
+              </p>
+              <div className="mt-8">
+                <Link
+                  href="/about"
+                  className="group inline-flex min-h-11 items-center gap-2 text-base font-medium text-titanium-light underline decoration-white/30 underline-offset-4 transition-colors hover:text-blue-bright hover:decoration-blue-bright"
+                >
+                  <span>About the company</span>
+                  <Arrow />
+                </Link>
+              </div>
+              <p className="mt-8 font-mono text-[0.75rem] text-ice">{siteImages.visionSky.caption}</p>
+            </div>
+
+            <ol className="divide-y divide-white/[0.12] border-y border-white/[0.12] lg:col-span-6">
+              {visionProgression.map((item) => (
+                <li key={item.index} className="py-6">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className={"mono-index " + (item.current ? "text-blue" : "text-ice")}>
+                      {item.index}
+                    </span>
+                    <span
+                      className={
+                        "dossier-label " + (item.current ? "text-blue-bright" : "text-ice")
+                      }
+                    >
+                      {item.stage}
+                    </span>
+                  </div>
+                  <h3 className="type-h3 mt-3 text-titanium-light">{item.title}</h3>
+                  <p className="mt-2 max-w-[54ch] text-[0.9375rem] leading-relaxed text-titanium">
+                    {item.body}
                   </p>
-                  <h3 className="display mt-2 text-2xl font-medium">{s.t}</h3>
-                  <p className="mt-2 text-titanium">{s.d}</p>
                 </li>
               ))}
             </ol>
-          </Reveal>
+          </div>
         </div>
       </section>
 
+      {/* Closing CTA (Band B) */}
       <CtaBand />
     </>
   );

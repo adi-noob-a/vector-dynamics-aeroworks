@@ -1,36 +1,47 @@
 const groups = [
-  { title: "Sensor inputs", items: ["Shaft speed", "Gas temperature", "Pressure", "Throttle command"] },
-  { title: "Control unit", items: ["Signal conditioning", "Control logic", "Safety monitoring", "Communications"] },
-  { title: "Actuator outputs", items: ["Fuel delivery", "Ignition", "Starter", "Telemetry & logging"] },
-];
+  { index: "01", title: "Sensor inputs", items: ["Shaft speed", "Gas temperature", "Pressure", "Throttle command"] },
+  { index: "02", title: "Control unit", items: ["Signal conditioning", "Control logic", "Safety monitoring", "Communications"] },
+  { index: "03", title: "Actuator outputs", items: ["Fuel delivery", "Ignition", "Starter", "Telemetry & logging"] },
+] as const;
 
-/** Simplified vertical version of the generic ECU block diagram for small screens. */
+/** Simplified vertical version of the generic ECU block diagram for small screens (< 768px). */
 export function EcuDiagramMobile() {
   return (
-    <figure className="md:hidden" aria-label="Generic engine control unit block diagram: sensor inputs, control unit, actuator outputs">
-      <div className="border border-line bg-navy p-5 grid-bg">
+    <figure
+      className="md:hidden"
+      aria-label="Generic engine control unit block diagram: sensor inputs, control unit, actuator outputs"
+    >
+      <div className="space-y-0 border-t border-b border-white/[0.14] py-6">
         {groups.map((g, i) => (
           <div key={g.title}>
-            <div className={"border p-4 " + (i === 1 ? "border-blue/60 bg-navy-2" : "border-white/15 bg-midnight/70")}>
-              <p className="font-mono text-[0.75rem] font-medium tracking-[0.12em] text-ice uppercase">{g.title}</p>
+            <div
+              className={
+                "border p-4 " +
+                (i === 1 ? "border-blue-bright/60 bg-navy-2" : "border-white/[0.14] bg-midnight")
+              }
+            >
+              <div className="flex items-center gap-3">
+                <span className="mono-index text-blue-bright">{g.index}</span>
+                <p className="dossier-label text-ice">{g.title}</p>
+              </div>
               <ul className="mt-3 grid grid-cols-2 gap-2 text-[0.875rem] text-titanium-light">
                 {g.items.map((it) => (
-                  <li key={it} className="border border-white/10 px-2.5 py-2">{it}</li>
+                  <li key={it} className="border border-white/[0.10] px-2.5 py-2">
+                    {it}
+                  </li>
                 ))}
               </ul>
             </div>
             {i < groups.length - 1 ? (
-              <div className="flex justify-center py-2" aria-hidden="true">
-                <svg width="14" height="28" viewBox="0 0 14 28" fill="none" stroke="#2E7CF6" strokeWidth="1.25">
-                  <path d="M7 0v26M1 20l6 6 6-6" />
-                </svg>
+              <div className="flex justify-center py-2.5" aria-hidden="true">
+                <span className="font-mono text-sm text-blue-bright">↓</span>
               </div>
             ) : null}
           </div>
         ))}
       </div>
-      <figcaption className="mt-3 font-mono text-[0.8125rem] leading-relaxed text-ice">
-        Illustrative block diagram — not a product specification
+      <figcaption className="mt-3 font-mono text-[0.8125rem] leading-relaxed tracking-[0.02em] text-ice">
+        FIG. 05 · Illustrative block diagram — not a product specification
       </figcaption>
     </figure>
   );

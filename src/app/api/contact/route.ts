@@ -2,7 +2,7 @@ import { Resend } from "resend";
 import { z } from "zod";
 import { enquirySchema } from "@/lib/enquiry";
 
-const FALLBACK_EMAIL = "jhaadityakumar367@gmail.com";
+const FALLBACK_EMAIL = "contact@vdaeroworks.com";
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
 const MIN_FILL_MS = 1500;

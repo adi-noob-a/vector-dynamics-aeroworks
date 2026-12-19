@@ -1,65 +1,156 @@
 import Link from "next/link";
-import { pageMetadata } from "@/lib/metadata";
-import { engines } from "@/lib/products";
-import { ProductMedia } from "@/components/product-media";
+import { EngagementPath } from "@/components/engagement-path";
+import { MediaPlate } from "@/components/media-plate";
+import { PlatformMatrix } from "@/components/platform-matrix";
 import { Reveal } from "@/components/reveal";
-import { Arrow, CtaBand, PageHero, SectionHeading, StatusPill } from "@/components/ui";
+import { Section } from "@/components/section";
+import { StatusStamp } from "@/components/status-stamp";
+import { Arrow, ButtonLink, CtaBand, PageHeader } from "@/components/ui";
+import { pageMetadata } from "@/lib/metadata";
+import { engines, mediaCaptions } from "@/lib/products";
 
 export const metadata = pageMetadata({
   title: "Mini jet engines",
-  description: "AS-100 (1,000 N class) and AS-20 (190 N class) mini jet engine development programmes for UAVs and aerospace applications, developed in India.",
+  description:
+    "AS-100 (1,000 N class) and AS-20 (190 N class) mini jet engine development programmes for UAVs and aerospace applications, developed in India.",
   path: "/engines",
 });
+
+const metaStrip = [
+  { key: "Programmes", value: "02" },
+  { key: "AS-100", value: "1,000 N class" },
+  { key: "AS-20", value: "190 N class" },
+  { key: "Stage", value: "Prototype" },
+] as const;
 
 export default function EnginesPage() {
   return (
     <>
-      <PageHero
-        background="hero"
-        eyebrow="Engines"
+      <PageHeader
+        backgroundHero
+        label="Engines"
         title="Mini jet engines for unmanned flight."
         lead="Two development programmes covering different thrust classes. Both are in prototype development. Specifications are published only after they are validated."
-      />
-      <section className="container-x space-y-6 py-20">
-        {engines.map((e, i) => (
-          <Reveal key={e.slug} delay={i * 0.05}>
-            <Link href={"/engines/" + e.slug} className="group grid overflow-hidden border border-white/[0.08] bg-gradient-to-br from-navy to-midnight transition-colors hover:border-electric/50 lg:grid-cols-2">
-              <div className="flex flex-col p-8 md:p-12">
-                <StatusPill />
-                <h2 className="display mt-8 text-5xl font-semibold md:text-6xl">{e.name}</h2>
-                <p className="mt-3 font-mono text-electric-soft">{e.thrustClass} thrust class</p>
-                <p className="mt-6 max-w-md text-muted">{e.summary}</p>
-                <span className="mt-auto inline-flex items-center gap-2 pt-10 text-sm font-medium text-silver">View {e.name} <Arrow /></span>
-              </div>
-              <div className="flex flex-col justify-center border-t border-white/[0.06] p-6 lg:border-t-0 lg:border-l">
-                <ProductMedia engine={e} sizes="(min-width: 1024px) 540px, 100vw" />
-              </div>
-            </Link>
-          </Reveal>
-        ))}
-      </section>
-      <section className="border-t border-white/[0.06] bg-graphite/50">
-        <div className="container-x py-20">
-          <SectionHeading eyebrow="At a glance" title="Choosing a programme." />
-          <div className="mt-10 overflow-x-auto" tabIndex={0} role="region" aria-label="Engine programme comparison table (scrollable)">
-            <table className="w-full min-w-[36rem] text-left text-sm">
-              <caption className="sr-only">Comparison of engine programmes using published information only</caption>
-              <thead>
-                <tr className="border-b border-white/15 font-mono text-xs tracking-[0.14em] text-muted uppercase">
-                  <th scope="col" className="py-4 pr-6 font-normal">Programme</th>
-                  <th scope="col" className="py-4 pr-6 font-normal">Thrust class</th>
-                  <th scope="col" className="py-4 pr-6 font-normal">Intended for</th>
-                  <th scope="col" className="py-4 font-normal">Stage</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/[0.08]">
-                <tr><th scope="row" className="py-5 pr-6 font-medium text-silver">AS-100</th><td className="pr-6 font-mono text-2xl text-titanium-light tabular-nums">1,000 N</td><td className="pr-6">Multiple aircraft and propulsion applications</td><td>Prototype development</td></tr>
-                <tr><th scope="row" className="py-5 pr-6 font-medium text-silver">AS-20</th><td className="pr-6 font-mono text-2xl text-titanium-light tabular-nums">190 N</td><td className="pr-6">Smaller UAVs</td><td>Prototype development</td></tr>
-              </tbody>
-            </table>
+        stamp="Prototype · In development"
+        metaStrip={metaStrip}
+      >
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+          <ButtonLink href="#matrix" className="w-full sm:w-auto">
+            Compare platforms
+          </ButtonLink>
+          <ButtonLink href="/contact" variant="secondary" className="w-full sm:w-auto">
+            Make an enquiry
+          </ButtonLink>
+        </div>
+      </PageHeader>
+
+      {/* § 01 Programmes (Band A) */}
+      <Section band="A" index="01" label="Programmes" meta="AS-100 · AS-20">
+        <div className="divide-y divide-white/[0.12] border-y border-white/[0.12]">
+          {engines.map((e, i) => {
+            const mediaCaption = mediaCaptions[e.media.kind].note;
+            const mirrored = i % 2 === 1;
+            return (
+              <Reveal key={e.slug}>
+                <article className="group relative grid gap-10 py-12 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-16">
+                  <div className={mirrored ? "lg:order-2 lg:col-span-7" : "lg:col-span-7"}>
+                    <MediaPlate
+                      src={e.media.src}
+                      alt={e.media.alt}
+                      width={e.media.width}
+                      height={e.media.height}
+                      fig={e.fig}
+                      subject={e.name}
+                      caption={mediaCaption}
+                      ratio="aspect-[4/3]"
+                      sizes="(min-width: 1024px) 58vw, 100vw"
+                      band="A"
+                      imgClassName="group-hover:scale-[1.015]"
+                    />
+                  </div>
+
+                  <div className={mirrored ? "lg:order-1 lg:col-span-5" : "lg:col-span-5"}>
+                    <span className="mono-index text-blue">{e.code}</span>
+                    <h2 className="type-programme mt-3 text-titanium-light lg:text-[5.5rem]">
+                      <Link
+                        href={"/engines/" + e.slug}
+                        className="after:absolute after:inset-0 focus-visible:outline-none"
+                      >
+                        {e.name}
+                      </Link>
+                    </h2>
+                    <div className="mt-4">
+                      <StatusStamp label="Prototype · In development" band="A" />
+                    </div>
+                    <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-titanium">{e.summary}</p>
+
+                    <dl className="mt-6 divide-y divide-white/[0.10] border-y border-white/[0.10] text-sm">
+                      <div className="grid grid-cols-[120px_1fr] gap-3 py-3">
+                        <dt className="dossier-label text-ice">Thrust class</dt>
+                        <dd className="font-mono font-medium text-titanium-light tabular-nums">
+                          {e.thrustClass} class
+                        </dd>
+                      </div>
+                      <div className="grid grid-cols-[120px_1fr] gap-3 py-3">
+                        <dt className="dossier-label text-ice">Intended for</dt>
+                        <dd className="text-titanium">{e.intendedFor}</dd>
+                      </div>
+                      <div className="grid grid-cols-[120px_1fr] gap-3 py-3">
+                        <dt className="dossier-label text-ice">Stage</dt>
+                        <dd className="text-titanium">Prototype — in development</dd>
+                      </div>
+                      <div className="grid grid-cols-[120px_1fr] gap-3 py-3">
+                        <dt className="dossier-label text-ice">Specifications</dt>
+                        <dd className="font-mono text-[0.8125rem] text-ice">
+                          — Available on technical enquiry
+                        </dd>
+                      </div>
+                    </dl>
+
+                    <span className="mt-7 inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-titanium-light underline decoration-white/30 underline-offset-4 transition-colors group-hover:text-blue-bright group-hover:decoration-blue-bright">
+                      <span>View {e.name} programme</span>
+                      <Arrow />
+                    </span>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+      </Section>
+
+      {/* § 02 Platform Matrix (Band L — Titanium light) */}
+      <Section
+        id="matrix"
+        band="L"
+        index="02"
+        label="Platform comparison matrix"
+        meta="Published information only"
+      >
+        <div className="max-w-[54ch]">
+          <h2 className="type-h2 text-ink">Choosing a platform.</h2>
+          <p className="type-lead mt-4 text-ink-secondary">
+            Side-by-side comparison of AS-100, AS-20 and our engine control unit platforms using published facts only.
+          </p>
+        </div>
+        <div className="mt-10">
+          <PlatformMatrix tone="light" />
+        </div>
+      </Section>
+
+      {/* § 03 Engagement (Band B) */}
+      <Section band="B" index="03" label="How to engage" meta="B2B technical enquiry">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-3">
+            <p className="dossier-label text-ice">Engagement path</p>
+            <h2 className="type-h2 mt-3 text-titanium-light">Starting a discussion.</h2>
+          </div>
+          <div className="lg:col-span-9">
+            <EngagementPath band="B" compact />
           </div>
         </div>
-      </section>
+      </Section>
+
       <CtaBand />
     </>
   );

@@ -1,9 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { enquiryTypes, productOptions, type EnquiryField } from "@/lib/enquiry";
+import { company } from "@/lib/site";
+import { engagementSteps } from "./engagement-path";
 
-const FALLBACK_EMAIL = "jhaadityakumar367@gmail.com";
+const FALLBACK_EMAIL = company.email;
 const FIELD_ORDER: EnquiryField[] = ["name", "company", "email", "phone", "enquiryType", "product", "message"];
 const FIELD_LABELS: Record<EnquiryField, string> = {
   name: "Name",
@@ -22,7 +25,7 @@ type Status =
   | { kind: "error"; message: string; showEmail: boolean };
 
 const inputCls =
-  "mt-2 block w-full border border-white/15 bg-midnight px-4 py-3 text-silver placeholder:text-steel transition-colors focus:border-electric focus:outline-none aria-[invalid=true]:border-red-400";
+  "mt-2 block min-h-12 w-full rounded-none border border-control-border-dark bg-midnight px-4 py-3 text-base text-titanium-light placeholder:text-ice transition-colors duration-150 hover:border-white/60 focus:border-blue-bright focus:outline-2 focus:outline-offset-2 focus:outline-blue-bright aria-[invalid=true]:border-[#F87171]";
 
 export function ContactForm({
   defaultEnquiryType = "",
@@ -69,27 +72,57 @@ export function ContactForm({
         message: json.error ?? "Something went wrong. Please email us directly.",
         showEmail: res.status !== 422,
       });
-      // Move focus to the first invalid field, or to the error summary.
-      const first = FIELD_ORDER.find((f) => fieldErrors[f]);
+      // Focus the error summary so the banner stays visible and is announced;
+      // users jump to individual fields via the links inside the summary.
       requestAnimationFrame(() => {
-        const el = first ? formRef.current?.querySelector<HTMLElement>("#f-" + first) : summaryRef.current;
-        el?.focus();
+        const el = summaryRef.current;
+        el?.focus({ preventScroll: true });
+        el?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     } catch {
       setStatus({ kind: "error", message: "Network error. Please email us directly.", showEmail: true });
-      requestAnimationFrame(() => summaryRef.current?.focus());
+      requestAnimationFrame(() => {
+        const el = summaryRef.current;
+        el?.focus({ preventScroll: true });
+        el?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
     }
   }
 
   if (status.kind === "success") {
     return (
-      <div role="status" className="border border-electric/40 bg-electric/[0.07] p-10">
-        <p className="eyebrow">Enquiry sent</p>
-        <h2 className="display mt-4 text-3xl font-medium">Thank you. Your enquiry has been received.</h2>
-        <p className="mt-4 text-muted">We will reply to the email address you provided.</p>
-        <button type="button" onClick={() => setStatus({ kind: "idle" })} className="mt-8 text-sm text-electric-soft underline underline-offset-4">
-          Send another enquiry
-        </button>
+      <div role="status" className="bg-navy-2 p-5 sm:p-10">
+        <div className="relative border-t border-white/[0.16] pt-6">
+          <span className="absolute -top-px left-0 h-px w-16 bg-blue-bright" aria-hidden="true" />
+          <p className="dossier-label text-blue-bright">§ · Enquiry received</p>
+          <h2 className="type-h2 mt-4 text-titanium-light">
+            Thank you. Your enquiry has been received.
+          </h2>
+          <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-titanium">
+            We will review your technical requirement and reply to the email address you provided.
+          </p>
+
+          <div className="mt-8 border-t border-white/[0.12] pt-6">
+            <p className="dossier-label text-ice">What happens next</p>
+            <ol className="mt-5 grid gap-5 sm:grid-cols-3">
+              {engagementSteps.map((s) => (
+                <li key={s.index} className="border-t border-white/[0.12] pt-4">
+                  <span className="mono-index text-blue-bright">{s.index}</span>
+                  <p className="mt-2 text-sm font-medium text-titanium-light">{s.title}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ice">{s.meta}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setStatus({ kind: "idle" })}
+            className="mt-8 inline-flex min-h-11 items-center font-mono text-[0.8125rem] text-titanium-light underline decoration-white/30 underline-offset-4 transition-colors hover:text-blue-bright"
+          >
+            Send another enquiry
+          </button>
+        </div>
       </div>
     );
   }
@@ -100,90 +133,201 @@ export function ContactForm({
     "aria-invalid": errors[name] ? true : undefined,
     "aria-describedby": errors[name] ? "e-" + name : undefined,
   });
+
   const err = (name: EnquiryField) =>
     errors[name] ? (
-      <p id={"e-" + name} className="mt-2 text-sm text-red-200">{errors[name]![0]}</p>
+      <p id={"e-" + name} className="mt-2 text-sm text-[#FECACA]">
+        <span aria-hidden="true" className="mr-1.5 font-mono font-bold">!</span>
+        {errors[name]![0]}
+      </p>
     ) : null;
+
   const label = (name: EnquiryField, text: string, optional = false) => (
-    <label htmlFor={"f-" + name} className="text-sm font-medium text-titanium">
-      {text} {optional ? <span className="font-normal text-muted">(optional)</span> : <span aria-hidden="true" className="text-electric-soft">*</span>}
+    <label htmlFor={"f-" + name} className="block text-[0.875rem] font-medium text-titanium">
+      {text}{" "}
+      {optional ? (
+        <span className="ml-1 font-mono text-[0.6875rem] tracking-[0.10em] text-ice uppercase">
+          (optional)
+        </span>
+      ) : (
+        <span aria-hidden="true" className="text-blue-bright">*</span>
+      )}
     </label>
   );
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-6" aria-describedby="form-note">
-      <div aria-live="assertive">
-        {status.kind === "error" ? (
-          <div
-            ref={summaryRef}
-            tabIndex={-1}
-            role="alert"
-            aria-labelledby="error-summary-title"
-            className="border border-red-400/50 bg-red-400/[0.08] p-5 text-sm text-red-100 focus:outline-2 focus:outline-red-300"
-          >
-            <p id="error-summary-title" className="font-medium">{status.message}</p>
-            {FIELD_ORDER.some((f) => errors[f]) ? (
-              <ul className="mt-3 list-disc space-y-1 pl-5">
-                {FIELD_ORDER.filter((f) => errors[f]).map((f) => (
-                  <li key={f}>
-                    <a href={"#f-" + f} className="underline underline-offset-4">
-                      {FIELD_LABELS[f]}: {errors[f]![0]}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {status.showEmail ? (
-              <p className="mt-2">
-                Email: <a className="font-medium text-silver underline underline-offset-4" href={"mailto:" + FALLBACK_EMAIL + "?subject=Enquiry"}>{FALLBACK_EMAIL}</a>
+    <div className="bg-navy-2">
+      {/* Top Dossier Rule inside form panel */}
+      <div className="flex items-center justify-between border-t border-b border-white/[0.12] px-5 py-3 sm:px-10">
+        <span className="dossier-label text-blue-bright">Enquiry form · 01</span>
+        <span className="dossier-label hidden text-ice sm:inline">B2B Technical Enquiry</span>
+      </div>
+
+      <form
+        ref={formRef}
+        onSubmit={onSubmit}
+        noValidate
+        className="space-y-8 p-5 sm:p-10"
+        aria-describedby="form-note"
+      >
+        <div aria-live="assertive">
+          {status.kind === "error" ? (
+            <div
+              ref={summaryRef}
+              tabIndex={-1}
+              role="alert"
+              aria-labelledby="error-summary-title"
+              className="scroll-mt-24 border border-[#F87171]/60 bg-[#F87171]/10 p-5 text-sm text-[#FECACA] focus:outline-2 focus:outline-[#FECACA]"
+            >
+              <p id="error-summary-title" className="font-medium text-white">
+                {status.message}
               </p>
-            ) : null}
+              {FIELD_ORDER.some((f) => errors[f]) ? (
+                <ul className="mt-3 list-disc space-y-1 pl-5">
+                  {FIELD_ORDER.filter((f) => errors[f]).map((f) => (
+                    <li key={f}>
+                      <a href={"#f-" + f} className="underline underline-offset-4 hover:text-white">
+                        {FIELD_LABELS[f]}: {errors[f]![0]}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {status.showEmail ? (
+                <p className="mt-3">
+                  Email:{" "}
+                  <a
+                    className="font-medium text-white underline underline-offset-4"
+                    href={"mailto:" + FALLBACK_EMAIL + "?subject=Enquiry"}
+                  >
+                    {FALLBACK_EMAIL}
+                  </a>
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+
+        {/* Step 01: Contact details */}
+        <fieldset className="space-y-5">
+          <legend className="dossier-label flex w-full items-center gap-3 border-b border-white/[0.10] pb-2.5 text-ice">
+            <span className="text-blue-bright">01</span>
+            <span>Contact details</span>
+          </legend>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              {label("name", "Name")}
+              <input {...field("name")} type="text" autoComplete="name" required maxLength={100} className={inputCls} />
+              {err("name")}
+            </div>
+            <div>
+              {label("company", "Company")}
+              <input
+                {...field("company")}
+                type="text"
+                autoComplete="organization"
+                required
+                maxLength={150}
+                className={inputCls}
+              />
+              {err("company")}
+            </div>
+            <div>
+              {label("email", "Email")}
+              <input {...field("email")} type="email" autoComplete="email" required maxLength={200} className={inputCls} />
+              {err("email")}
+            </div>
+            <div>
+              {label("phone", "Phone", true)}
+              <input {...field("phone")} type="tel" autoComplete="tel" maxLength={30} className={inputCls} />
+              {err("phone")}
+            </div>
           </div>
-        ) : null}
-      </div>
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div>{label("name", "Name")}<input {...field("name")} type="text" autoComplete="name" required maxLength={100} className={inputCls} />{err("name")}</div>
-        <div>{label("company", "Company")}<input {...field("company")} type="text" autoComplete="organization" required maxLength={150} className={inputCls} />{err("company")}</div>
-        <div>{label("email", "Email")}<input {...field("email")} type="email" autoComplete="email" required maxLength={200} className={inputCls} />{err("email")}</div>
-        <div>{label("phone", "Phone", true)}<input {...field("phone")} type="tel" autoComplete="tel" maxLength={30} className={inputCls} />{err("phone")}</div>
-        <div>
-          {label("enquiryType", "Enquiry type")}
-          <select {...field("enquiryType")} required defaultValue={defaultEnquiryType} className={inputCls}>
-            <option value="" disabled>Select an enquiry type</option>
-            {enquiryTypes.map((t) => <option key={t} value={t}>{t}</option>)}
-          </select>
-          {err("enquiryType")}
+        </fieldset>
+
+        {/* Step 02: Programme & scope */}
+        <fieldset className="space-y-5">
+          <legend className="dossier-label flex w-full items-center gap-3 border-b border-white/[0.10] pb-2.5 text-ice">
+            <span className="text-blue-bright">02</span>
+            <span>Programme &amp; scope</span>
+          </legend>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              {label("enquiryType", "Enquiry type")}
+              <select {...field("enquiryType")} required defaultValue={defaultEnquiryType} className={inputCls}>
+                <option value="" disabled>
+                  Select an enquiry type
+                </option>
+                {enquiryTypes.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+              {err("enquiryType")}
+            </div>
+            <div>
+              {label("product", "Product of interest")}
+              <select {...field("product")} required defaultValue={defaultProduct} className={inputCls}>
+                <option value="" disabled>
+                  Select a product
+                </option>
+                {productOptions.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+              {err("product")}
+            </div>
+          </div>
+        </fieldset>
+
+        {/* Step 03: Technical requirement */}
+        <fieldset className="space-y-5">
+          <legend className="dossier-label flex w-full items-center gap-3 border-b border-white/[0.10] pb-2.5 text-ice">
+            <span className="text-blue-bright">03</span>
+            <span>Technical requirement</span>
+          </legend>
+          <div>
+            {label("message", "Message")}
+            <textarea
+              {...field("message")}
+              required
+              rows={6}
+              maxLength={5000}
+              placeholder="Your platform, the thrust class or control requirement, and your timeline."
+              className={inputCls}
+            />
+            {err("message")}
+          </div>
+        </fieldset>
+
+        {/* Honeypot: hidden from people and assistive tech */}
+        <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <label htmlFor="f-website">Website</label>
+          <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
         </div>
-        <div>
-          {label("product", "Product of interest")}
-          <select {...field("product")} required defaultValue={defaultProduct} className={inputCls}>
-            <option value="" disabled>Select a product</option>
-            {productOptions.map((t) => <option key={t} value={t}>{t}</option>)}
-          </select>
-          {err("product")}
+
+        <div className="flex flex-col gap-4 border-t border-white/[0.10] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p id="form-note" className="text-[0.8125rem] leading-relaxed text-ice">
+            Fields marked * are required. See our{" "}
+            <Link href="/privacy" className="inline-flex min-h-11 items-center text-titanium-light underline decoration-white/30 underline-offset-4 hover:text-blue-bright">
+              privacy policy
+            </Link>
+            .
+          </p>
+          <button
+            type="submit"
+            disabled={status.kind === "sending"}
+            aria-disabled={status.kind === "sending"}
+            className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[2px] bg-blue-deep px-8 text-[0.9375rem] font-medium text-white transition-colors duration-200 hover:bg-blue-press active:bg-blue-press disabled:cursor-not-allowed disabled:opacity-55 sm:min-h-12 sm:w-auto"
+          >
+            <span>{status.kind === "sending" ? "Sending…" : "Send enquiry"}</span>
+            {status.kind === "sending" ? null : <span aria-hidden="true" className="font-mono">→</span>}
+          </button>
         </div>
-      </div>
-      <div>
-        {label("message", "Message")}
-        <textarea {...field("message")} required rows={6} maxLength={5000} placeholder="Your platform, the thrust class or control requirement, and your timeline." className={inputCls} />
-        {err("message")}
-      </div>
-
-      {/* Honeypot: hidden from people and assistive tech */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="f-website">Website</label>
-        <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
-
-
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p id="form-note" className="text-xs leading-relaxed text-muted">
-          Fields marked * are required. See our <a href="/privacy" className="underline underline-offset-4 hover:text-silver">privacy policy</a>.
-        </p>
-        <button type="submit" disabled={status.kind === "sending"} className="inline-flex items-center justify-center rounded bg-blue-deep px-8 py-3.5 text-sm font-medium text-white transition-colors hover:bg-blue disabled:opacity-60">
-          {status.kind === "sending" ? "Sending..." : "Send enquiry"}
-        </button>
-      </div>
-    </form>
+      </form>
+    </div>
   );
 }
