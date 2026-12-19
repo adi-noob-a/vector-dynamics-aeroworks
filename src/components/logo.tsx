@@ -2,14 +2,20 @@ import Image from "next/image";
 
 /**
  * Brand logo system (public/brand/). Primary lockup: the STACKED logo
- * (mark centred above "VECTOR DYNAMICS / AEROWORKS"). The SVGs carry
- * width/height at 4x their viewBox, so display size is always set via CSS.
- * Mark-only is reserved for favicons/icons.
+ * (mark centred above "VECTOR DYNAMICS / AEROWORKS"). Brand minimum width
+ * for the stacked lockup is 96px (57px tall at 1.685:1 aspect ratio).
  */
-
-/** Stacked lockup. size: "header" (compact, 48-60px tall) or "brand" (large brand moment). */
-export function Logo({ className = "", size = "header" }: { className?: string; size?: "header" | "brand" }) {
-  const dims = size === "brand" ? "h-28 w-auto sm:h-32" : "h-14 w-auto lg:h-[4.75rem]";
+export function Logo({
+  className = "",
+  size = "header",
+}: {
+  className?: string;
+  size?: "header" | "brand";
+}) {
+  const dims =
+    size === "brand"
+      ? "h-28 w-auto"
+      : "h-[57px] w-auto lg:h-[58px]";
   return (
     <Image
       unoptimized
@@ -25,34 +31,4 @@ export function Logo({ className = "", size = "header" }: { className?: string; 
 
 export function LogoStacked({ className = "" }: { className?: string }) {
   return <Logo size="brand" className={className} />;
-}
-
-/** Horizontal lockup, kept for secondary uses. */
-export function LogoHorizontal({ className = "" }: { className?: string }) {
-  return (
-    <Image
-      unoptimized
-      src="/brand/logo-horizontal.svg"
-      alt="Vector Dynamics Aeroworks"
-      width={219}
-      height={48}
-      className={"block h-9 w-auto " + className}
-      decoding="async"
-    />
-  );
-}
-
-export function LogoMark({ className = "", title }: { className?: string; title?: string }) {
-  return (
-    <Image
-      unoptimized
-      src="/brand/logo-mark.svg"
-      alt={title ?? ""}
-      aria-hidden={title ? undefined : true}
-      width={48}
-      height={48}
-      className={"block h-7 w-7 " + className}
-      decoding="async"
-    />
-  );
 }

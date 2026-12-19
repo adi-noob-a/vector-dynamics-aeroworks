@@ -1,146 +1,172 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { company } from "@/lib/site";
+import { siteImages } from "@/lib/products";
+import { DossierRule } from "./dossier-rule";
+import { StatusStamp, type BandTone } from "./status-stamp";
+
+export function Arrow({ className = "" }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={"inline-block font-mono transition-transform duration-200 group-hover:translate-x-[3px] " + className}
+    >
+      →
+    </span>
+  );
+}
+
+export function StatusPill({
+  label = "Prototype · In development",
+  band = "A",
+  className = "",
+}: {
+  label?: string;
+  band?: BandTone;
+  className?: string;
+}) {
+  return <StatusStamp label={label} band={band} className={className} />;
+}
 
 export function ButtonLink({
   href,
   children,
   variant = "primary",
   className = "",
+  external = false,
 }: {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "ghost";
+  variant?: "primary" | "secondary" | "secondary-light";
   className?: string;
+  external?: boolean;
 }) {
   const base =
-    "group inline-flex items-center justify-center gap-3 rounded px-6 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 ";
+    "group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[2px] px-6 text-[0.9375rem] font-medium transition-colors duration-200";
   const styles =
     variant === "primary"
-      ? "bg-blue-deep text-white hover:bg-blue"
-      : "border border-[rgba(201,209,218,0.28)] text-titanium hover:border-blue hover:text-titanium-light";
+      ? "bg-blue-deep text-white hover:bg-blue-press active:bg-blue-press"
+      : variant === "secondary-light"
+        ? "border border-[rgba(10,18,34,0.28)] bg-transparent text-ink hover:border-ink"
+        : "border border-white/30 bg-transparent text-titanium-light hover:border-white/60";
+
+  if (external || href.startsWith("mailto:") || href.startsWith("tel:")) {
+    return (
+      <a href={href} className={base + " " + styles + " " + className}>
+        {children}
+        <Arrow />
+      </a>
+    );
+  }
+
   return (
-    <Link href={href} className={base + styles + " " + className}>
+    <Link href={href} className={base + " " + styles + " " + className}>
       {children}
       <Arrow />
     </Link>
   );
 }
 
-export function Arrow({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      className={"h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 " + className}
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-    >
-      <path d="M1 8h13M9 3l5 5-5 5" />
-    </svg>
-  );
-}
-
-export function SectionHeading({
-  eyebrow,
+export function PageHeader({
+  label,
   title,
   lead,
-  className = "",
-}: {
-  eyebrow: string;
-  title: ReactNode;
-  lead?: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div className={"max-w-3xl " + className}>
-      <VectorLine className="mb-5" />
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 className="display mt-5 text-3xl leading-[1.1] font-medium md:text-[2.75rem]">{title}</h2>
-      {lead ? <p className="mt-6 text-base leading-relaxed text-muted md:text-lg">{lead}</p> : null}
-    </div>
-  );
-}
-
-export function PageHero({
-  eyebrow,
-  title,
-  lead,
+  stamp,
+  breadcrumb,
+  metaStrip,
+  backgroundHero = false,
+  compact = false,
   children,
-  background = "grid",
 }: {
-  eyebrow: string;
-  title: ReactNode;
-  lead?: ReactNode;
+  label: string;
+  title: string;
+  lead?: string;
+  stamp?: string;
+  breadcrumb?: { label: string; href: string; current: string };
+  metaStrip?: readonly { key: string; value: string }[];
+  backgroundHero?: boolean;
+  compact?: boolean;
   children?: ReactNode;
-  background?: "grid" | "hero" | "titanium";
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-white/[0.06]">
-      {background === "hero" ? (
+    <header className="band-a relative isolate overflow-hidden border-b border-white/[0.08]">
+      {backgroundHero ? (
         <>
           <Image
-            src="/images/hero-bg.webp"
+            src={siteImages.heroBg.src}
             alt=""
             fill
+            priority
             sizes="100vw"
-            className="object-cover object-right opacity-70"
+            className="-z-20 object-cover object-[72%_center] opacity-40"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(5,11,22,0.96)_0%,rgba(5,11,22,0.85)_45%,rgba(5,11,22,0.35)_100%)]" aria-hidden="true" />
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-midnight to-transparent" aria-hidden="true" />
-        </>
-      ) : background === "titanium" ? (
-        <>
-          <Image src="/images/bg-titanium.webp" alt="" fill sizes="100vw" className="object-cover opacity-40" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(5,11,22,0.92),rgba(5,11,22,0.6))]" aria-hidden="true" />
-        </>
-      ) : (
-        <>
-          <div className="absolute inset-0 grid-bg opacity-80 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden="true" />
           <div
-            className="absolute -top-40 right-[-10%] h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,#16315F_0%,transparent_70%)] opacity-60"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(5,11,22,0.94)_0%,rgba(5,11,22,0.78)_55%,rgba(5,11,22,0.45)_100%)]"
             aria-hidden="true"
           />
         </>
-      )}
-      <div className="container-x relative pt-20 pb-16 md:pt-28 md:pb-24">
-        {background === "hero" ? (
-          <p className="absolute right-[clamp(1.25rem,4vw,3rem)] bottom-4 font-mono text-[0.75rem] tracking-[0.04em] text-ice">
-            Illustrative imagery
-          </p>
+      ) : null}
+
+      <div className={"container-x " + (compact ? "pt-14 pb-12 md:pt-20 md:pb-16" : "pt-16 pb-14 md:pt-28 md:pb-20")}>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.12] pb-4">
+          <div className="flex items-center gap-4">
+            <span className="dossier-label text-blue">§ 00</span>
+            {breadcrumb ? (
+              <nav aria-label="Breadcrumb" className="dossier-label flex items-center gap-2 text-ice">
+                <Link href={breadcrumb.href} className="hover:text-titanium-light">
+                  {breadcrumb.label}
+                </Link>
+                <span aria-hidden="true">/</span>
+                <span className="text-titanium-light">{breadcrumb.current}</span>
+              </nav>
+            ) : (
+              <span className="dossier-label text-ice">{label}</span>
+            )}
+          </div>
+          {stamp ? <StatusStamp label={stamp} band="A" /> : null}
+        </div>
+
+        <div className="mt-8 grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-9">
+            <h1 className="type-page-h1 text-titanium-light">{title}</h1>
+            {lead ? (
+              <p className="type-lead mt-6 max-w-[58ch] text-titanium">{lead}</p>
+            ) : null}
+            {children}
+          </div>
+        </div>
+
+        {metaStrip && metaStrip.length > 0 ? (
+          <dl className="mt-12 grid grid-cols-2 border-t border-white/[0.12] sm:grid-cols-4">
+            {metaStrip.map((item, i) => (
+              <div
+                key={item.key}
+                className={
+                  "border-b border-white/[0.08] py-4 pr-4 sm:border-b-0 " +
+                  (i > 0 ? "sm:border-l sm:border-white/[0.08] sm:pl-5" : "")
+                }
+              >
+                <dt className="dossier-label text-ice">{item.key}</dt>
+                <dd className="mt-1.5 font-mono text-sm font-medium text-titanium-light uppercase">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
         ) : null}
-        <VectorLine className="mb-5" />
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="display mt-6 max-w-4xl text-4xl leading-[1.05] font-medium md:text-6xl">{title}</h1>
-        {lead ? <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">{lead}</p> : null}
-        {children}
       </div>
-    </section>
-  );
-}
 
-export function StatusPill({ children = "Prototype · In development" }: { children?: ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-2 border border-[rgba(201,209,218,0.28)] px-2.5 py-1 font-mono text-[0.75rem] font-medium tracking-[0.12em] text-titanium-light uppercase">
-      <span className="h-1.5 w-1.5 bg-blue" aria-hidden="true" />
-      {children}
-    </span>
-  );
-}
-
-export function Placeholder({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-2 font-mono text-[0.8125rem] text-ice">
-      <span className="h-px w-4 bg-ice/60" aria-hidden="true" />
-      {children}
-    </span>
+      {backgroundHero ? (
+        <p className="pointer-events-none absolute right-[clamp(1.25rem,4vw,4rem)] bottom-3 font-mono text-[0.75rem] text-ice">
+          {siteImages.heroBg.caption}
+        </p>
+      ) : null}
+    </header>
   );
 }
 
 export function CtaBand({
   title = "Discuss your propulsion requirement.",
-  body = "Tell us about your platform, the thrust class you need and your timeline. We will respond honestly about where our programmes are and how we can help.",
+  body = "Whether you are evaluating the AS-100 or AS-20 programmes, looking for an engine control unit, or exploring an engineering collaboration, we welcome direct enquiries.",
   href = "/contact",
   label = "Make an enquiry",
 }: {
@@ -150,45 +176,30 @@ export function CtaBand({
   label?: string;
 }) {
   return (
-    <section className="relative overflow-hidden border-t border-white/[0.06] bg-navy">
-      <Image src="/images/bg-titanium.webp" alt="" fill sizes="100vw" className="object-cover opacity-35" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(5,11,22,0.85),rgba(5,11,22,0.55))]" aria-hidden="true" />
-      <div className="container-x relative flex flex-col gap-10 py-20 md:flex-row md:items-end md:justify-between md:py-28">
-        <div className="max-w-2xl">
-          <VectorLine className="mb-5" />
-          <p className="eyebrow">Enquiries</p>
-          <h2 className="display mt-5 text-3xl leading-tight font-medium md:text-5xl">{title}</h2>
-          <p className="mt-6 text-muted md:text-lg">{body}</p>
+    <section className="band-b">
+      <DossierRule index="ENQ" label="Enquiries" meta="B2B Technical Discussion" band="B" />
+      <div className="container-x section-pad">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <h2 className="type-h2 text-titanium-light">{title}</h2>
+            <p className="type-lead mt-5 max-w-[56ch] text-titanium">{body}</p>
+          </div>
+          <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end">
+            <ButtonLink href={href} className="w-full sm:w-auto">
+              {label}
+            </ButtonLink>
+            <p className="font-mono text-[0.8125rem] text-ice">
+              or email{" "}
+              <a
+                href={"mailto:" + company.email}
+                className="text-titanium-light underline decoration-white/30 underline-offset-4 transition-colors hover:text-blue-bright hover:decoration-blue-bright"
+              >
+                {company.email}
+              </a>
+            </p>
+          </div>
         </div>
-        <ButtonLink href={href} className="shrink-0">
-          {label}
-        </ButtonLink>
       </div>
     </section>
-  );
-}
-
-/**
- * "Thrust vector" motif: a thin line that draws in and ends in a small arrowhead.
- * Used as the hero accent and as section dividers. Animation is CSS-only and is
- * disabled under prefers-reduced-motion.
- */
-export function VectorLine({ className = "", long = false }: { className?: string; long?: boolean }) {
-  return (
-    <span aria-hidden="true" className={"vector-line " + (long ? "vector-line--long " : "") + className}>
-      <span className="vector-line__shaft" />
-      <span className="vector-line__head" />
-    </span>
-  );
-}
-
-/** Full-width divider with the thrust-vector motif between sections. */
-export function VectorDivider() {
-  return (
-    <div aria-hidden="true" className="container-x">
-      <div className="vector-divider">
-        <VectorLine long />
-      </div>
-    </div>
   );
 }

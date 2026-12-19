@@ -24,7 +24,7 @@ Product CTAs link to `/contact?product=<key>` (`as-100`, `as-20`, `ecu`, `ecu-en
 | Name | Required | Purpose |
 | --- | --- | --- |
 | `RESEND_API_KEY` | Yes, for email delivery | Resend API key. If missing, `/api/contact` returns **HTTP 503** "Enquiry service not yet configured" and the form shows the email fallback. It never fakes success. |
-| `CONTACT_TO_EMAIL` | No | Recipient. Default `jhaadityakumar367@gmail.com`. |
+| `CONTACT_TO_EMAIL` | No | Recipient. Default `contact@vdaeroworks.com`. |
 | `CONTACT_FROM_EMAIL` | No | Sender. Default `onboarding@resend.dev`, which only delivers to the Resend account owner's own address. Verify a domain in Resend for production. |
 | `NEXT_PUBLIC_SITE_URL` | No | Canonical URL for metadata, sitemap and JSON-LD. Falls back to the Vercel production URL. |
 

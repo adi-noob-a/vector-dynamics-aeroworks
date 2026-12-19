@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { company, siteUrl } from "@/lib/site";
+import { founders } from "@/lib/founders";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
@@ -64,6 +65,12 @@ const jsonLd = {
   email: company.email,
   telephone: "+91-9835680146",
   description,
+  founder: founders.map((f) => ({
+    "@type": "Person",
+    name: f.name,
+    jobTitle: f.role,
+    email: f.email,
+  })),
   address: {
     "@type": "PostalAddress",
     streetAddress: company.address.line1 + ", " + company.address.line2,
@@ -93,7 +100,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\u003c") }}
         />
       </body>
     </html>

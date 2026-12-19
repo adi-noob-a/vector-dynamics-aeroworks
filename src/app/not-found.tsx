@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IndexRow } from "@/components/index-row";
 import { Logo } from "@/components/logo";
 import { ButtonLink } from "@/components/ui";
 
@@ -8,22 +9,43 @@ export const metadata: Metadata = {
   alternates: { canonical: null },
 };
 
+const destinations = [
+  { index: "01", title: "Home", body: "Overview of Vector Dynamics Aeroworks and our three platforms.", href: "/" },
+  { index: "02", title: "Engines", body: "AS-100 (1,000 N class) and AS-20 (190 N class) prototype programmes.", href: "/engines" },
+  { index: "03", title: "Engine control", body: "Engine-specific, configurable and custom ECU development.", href: "/ecu" },
+  { index: "04", title: "Contact", body: "Make a B2B technical enquiry with our engineering team.", href: "/contact" },
+] as const;
+
 export default function NotFound() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="absolute inset-0 grid-bg opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" aria-hidden="true" />
-      <div className="container-x relative flex min-h-[70vh] flex-col items-start justify-center py-24">
-        <Logo size="brand" className="mb-12" />
-        <p className="eyebrow">Error 404</p>
-        <h1 className="display mt-6 text-5xl font-medium md:text-7xl">Off the flight path.</h1>
-        <p className="mt-6 max-w-lg text-lg text-titanium">
-          The page you are looking for does not exist or has moved. If you were looking for one of our engine
-          programmes or engine control units, we are happy to help directly.
-        </p>
-        <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-          <ButtonLink href="/contact">Make an enquiry</ButtonLink>
-          <ButtonLink href="/" variant="ghost">Back to home</ButtonLink>
-          <ButtonLink href="/engines" variant="ghost">View engines</ButtonLink>
+    <section className="band-a">
+      <div className="container-x section-pad">
+        <div className="max-w-[54rem]">
+          <Logo size="brand" />
+          <p className="dossier-label mt-10 text-blue">§ · Error 404</p>
+          <h1 className="type-page-h1 mt-4 text-titanium-light">Off the flight path.</h1>
+          <p className="type-lead mt-6 max-w-[52ch] text-titanium">
+            The page you are looking for does not exist or has moved. If you were looking for one of our engine
+            programmes or engine control units, we are happy to help directly.
+          </p>
+          <div className="mt-8">
+            <ButtonLink href="/contact" className="w-full sm:w-auto">
+              Make an enquiry
+            </ButtonLink>
+          </div>
+        </div>
+
+        <div className="mt-14 border-b border-white/[0.12]">
+          {destinations.map((d) => (
+            <IndexRow
+              key={d.index}
+              index={d.index}
+              title={d.title}
+              body={d.body}
+              href={d.href}
+              band="A"
+            />
+          ))}
         </div>
       </div>
     </section>

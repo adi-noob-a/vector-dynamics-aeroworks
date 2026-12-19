@@ -1,8 +1,9 @@
 export const company = {
   name: "Vector Dynamics Aeroworks",
   legalName: "Vector Dynamics Aeroworks Private Limited",
-  email: "jhaadityakumar367@gmail.com",
-  phoneDisplay: "+91 98356 80146",
+  email: "contact@vdaeroworks.com",
+  founderEmail: "aditya@vdaeroworks.com",
+  phoneDisplay: "+91 9835680146",
   phoneHref: "tel:+919835680146",
   address: {
     line1: "B-402, Suprabhat Apartment",
@@ -43,8 +44,9 @@ function resolveSiteUrl() {
 export const siteUrl = resolveSiteUrl();
 
 export const mainNav = [
-  { href: "/engines", label: "Engines" },
-  { href: "/ecu", label: "Engine Control" },
-  { href: "/engineering", label: "Engineering" },
-  { href: "/about", label: "About" },
+  { index: "01", href: "/engines", label: "Engines" },
+  { index: "02", href: "/ecu", label: "Engine Control" },
+  { index: "03", href: "/engineering", label: "Engineering" },
+  { index: "04", href: "/about", label: "About" },
+  { index: "05", href: "/about#founders", label: "Founders" },
 ] as const;
