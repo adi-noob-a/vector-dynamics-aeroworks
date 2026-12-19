@@ -142,8 +142,8 @@ export default function EngineeringPage() {
               height={siteImages.airflow.height}
               fig="FIG. 06"
               caption={siteImages.airflow.caption}
-              ratio="aspect-[3/2] lg:aspect-[3/4]"
-              focal="object-[60%_center]"
+              ratio="aspect-[3/2]"
+              focal="object-center"
               sizes="(min-width: 1024px) 33vw, 100vw"
               band="A"
             />

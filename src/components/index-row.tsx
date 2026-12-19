@@ -64,7 +64,7 @@ export function IndexRow({
             {href ? (
               <Link
                 href={href}
-                className="after:absolute after:inset-0 focus-visible:outline-none after:focus-visible:outline-2 after:focus-visible:outline-offset-[-2px]"
+                className="inline-flex min-h-11 items-center after:absolute after:inset-0 focus-visible:outline-none after:focus-visible:outline-2 after:focus-visible:outline-offset-[-2px]"
               >
                 {title}
               </Link>

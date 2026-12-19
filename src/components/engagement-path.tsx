@@ -97,7 +97,7 @@ export function EngagementPath({
             Prefer email?{" "}
             <a
               href={"mailto:" + company.email}
-              className="text-titanium-light underline decoration-white/30 underline-offset-4 transition-colors hover:text-blue-bright"
+              className="inline-flex min-h-11 items-center text-titanium-light underline decoration-white/30 underline-offset-4 transition-colors hover:text-blue-bright"
             >
               {company.email}
             </a>

@@ -114,7 +114,7 @@ export function PageHeader({
             <span className="dossier-label text-blue">§ 00</span>
             {breadcrumb ? (
               <nav aria-label="Breadcrumb" className="dossier-label flex items-center gap-2 text-ice">
-                <Link href={breadcrumb.href} className="hover:text-titanium-light">
+                <Link href={breadcrumb.href} className="inline-flex min-h-11 items-center px-1 hover:text-titanium-light">
                   {breadcrumb.label}
                 </Link>
                 <span aria-hidden="true">/</span>
@@ -192,7 +192,7 @@ export function CtaBand({
               or email{" "}
               <a
                 href={"mailto:" + company.email}
-                className="text-titanium-light underline decoration-white/30 underline-offset-4 transition-colors hover:text-blue-bright hover:decoration-blue-bright"
+                className="inline-flex min-h-11 items-center text-titanium-light underline decoration-white/30 underline-offset-4 transition-colors hover:text-blue-bright hover:decoration-blue-bright"
               >
                 {company.email}
               </a>

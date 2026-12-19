@@ -72,14 +72,20 @@ export function ContactForm({
         message: json.error ?? "Something went wrong. Please email us directly.",
         showEmail: res.status !== 422,
       });
-      const first = FIELD_ORDER.find((f) => fieldErrors[f]);
+      // Focus the error summary so the banner stays visible and is announced;
+      // users jump to individual fields via the links inside the summary.
       requestAnimationFrame(() => {
-        const el = first ? formRef.current?.querySelector<HTMLElement>("#f-" + first) : summaryRef.current;
-        el?.focus();
+        const el = summaryRef.current;
+        el?.focus({ preventScroll: true });
+        el?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     } catch {
       setStatus({ kind: "error", message: "Network error. Please email us directly.", showEmail: true });
-      requestAnimationFrame(() => summaryRef.current?.focus());
+      requestAnimationFrame(() => {
+        const el = summaryRef.current;
+        el?.focus({ preventScroll: true });
+        el?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
     }
   }
 
@@ -306,7 +312,7 @@ export function ContactForm({
         <div className="flex flex-col gap-4 border-t border-white/[0.10] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p id="form-note" className="text-[0.8125rem] leading-relaxed text-ice">
             Fields marked * are required. See our{" "}
-            <Link href="/privacy" className="text-titanium-light underline decoration-white/30 underline-offset-4 hover:text-blue-bright">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center text-titanium-light underline decoration-white/30 underline-offset-4 hover:text-blue-bright">
               privacy policy
             </Link>
             .

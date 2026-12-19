@@ -74,11 +74,15 @@ export function HeroCopy() {
       <div className="w-full border-t border-white/[0.12] bg-midnight/90">
         <div className="container-x">
           <ul className="grid divide-y divide-white/[0.10] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-            {programmeIndex.map((item) => (
+            {programmeIndex.map((item, idx) => (
               <li key={item.code}>
                 <Link
                   href={item.href}
-                  className="group flex min-h-16 items-center justify-between gap-4 py-4 transition-colors duration-200 hover:bg-white/[0.04] lg:flex-col lg:items-stretch lg:gap-2 lg:px-6 lg:py-6 lg:first:pl-0 lg:last:pr-0"
+                  className={
+                    "group flex min-h-16 items-center justify-between gap-4 py-4 transition-colors duration-200 hover:bg-white/[0.04] lg:flex-col lg:items-stretch lg:gap-2 lg:px-6 lg:py-6" +
+                    (idx === 0 ? " lg:pl-0" : "") +
+                    (idx === programmeIndex.length - 1 ? " lg:pr-0" : "")
+                  }
                 >
                   <div className="flex items-center gap-4 lg:justify-between">
                     <span className="mono-index text-blue">

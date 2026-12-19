@@ -32,7 +32,7 @@ export function EnginePage({ engine }: { engine: Engine }) {
             <div className="flex items-center gap-4">
               <span className="dossier-label text-blue">§ 00</span>
               <nav aria-label="Breadcrumb" className="dossier-label flex items-center gap-2 text-ice">
-                <Link href="/engines" className="hover:text-titanium-light">
+                <Link href="/engines" className="inline-flex min-h-11 items-center px-1 hover:text-titanium-light">
                   Engines
                 </Link>
                 <span aria-hidden="true">/</span>

@@ -161,14 +161,14 @@ export const siteImages = {
   heroBg: {
     src: "/images/hero-bg.webp",
     srcMobile: "/images/hero-bg-1280.webp",
-    alt: "Machined dark-titanium micro-turbojet intake cowling and compressor rotor blades against a midnight-navy studio backdrop (illustrative)",
+    alt: "Illustrative studio backdrop of a machined micro-turbojet intake cowling and compressor rotor blades against a midnight-navy background",
     width: 1920,
     height: 1080,
     caption: "Illustrative imagery",
   },
   ecu: {
     src: "/images/ecu-illustrative.webp",
-    alt: "Illustrative concept of a CNC-milled anodized graphite aerospace engine control unit enclosure with circular multi-pin connectors",
+    alt: "Illustrative concept of a ruggedised aerospace engine control unit enclosure with cooling fins and circular multi-pin connectors",
     width: 1600,
     height: 1200,
     caption: "Illustrative concept — not the actual product",
@@ -189,14 +189,14 @@ export const siteImages = {
   },
   machining: {
     src: "/images/rd-machining.webp",
-    alt: "Precision machining of a titanium turbine impeller rotor (illustrative)",
+    alt: "Illustrative imagery of precision machining of a turbine impeller rotor on a rotary fixture",
     width: 1600,
     height: 1066,
     caption: "Illustrative imagery",
   },
   airflow: {
     src: "/images/rd-airflow.webp",
-    alt: "Dark-field aerodynamic streamline visualization around a machined titanium micro-turbojet intake profile (illustrative)",
+    alt: "Illustrative dark-field aerodynamic streamline visualization around a micro-turbojet intake profile",
     width: 1600,
     height: 1066,
     caption: "Illustrative imagery — abstract visualisation, not simulation or test data",

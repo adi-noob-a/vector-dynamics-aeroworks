@@ -25,8 +25,8 @@ export const addressLines = [
 /**
  * Canonical origin used for metadata, sitemap, robots and JSON-LD.
  * Order: NEXT_PUBLIC_SITE_URL -> VERCEL_PROJECT_PRODUCTION_URL (production alias on Vercel)
- * -> VERCEL_URL (preview deployments). localhost is only used in local development;
- * a production build without any of these logs a loud warning.
+ * -> VERCEL_URL (preview deployments) -> "https://vdaeroworks.com" in production builds. localhost is only used in local development;
+ *
  */
 function resolveSiteUrl() {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -34,9 +34,8 @@ function resolveSiteUrl() {
   if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL;
   if (process.env.VERCEL_URL) return "https://" + process.env.VERCEL_URL;
   if (process.env.NODE_ENV === "production") {
-    console.warn(
-      "[site] WARNING: NEXT_PUBLIC_SITE_URL is not set and no Vercel URL is available. Canonical URLs will point at http://localhost:3000. Set NEXT_PUBLIC_SITE_URL for production builds.",
-    );
+    // Production-safe default so canonical, OG, sitemap and robots URLs never emit localhost.
+    return "https://vdaeroworks.com";
   }
   return "http://localhost:3000";
 }
