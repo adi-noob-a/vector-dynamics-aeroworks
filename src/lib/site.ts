@@ -44,6 +44,7 @@ export const mainNav = [
   { href: "/engines", label: "Engines" },
   { href: "/ecu", label: "Engine Control" },
   { href: "/engineering", label: "Engineering" },
+  { href: "/partners", label: "Partners" },
   { href: "/about", label: "About" },
   { href: "/about#founders", label: "Founders" },
 ] as const;
