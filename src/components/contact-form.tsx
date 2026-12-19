@@ -177,7 +177,7 @@ export function ContactForm({
               tabIndex={-1}
               role="alert"
               aria-labelledby="error-summary-title"
-              className="border border-[#F87171]/60 bg-[#F87171]/10 p-5 text-sm text-[#FECACA] focus:outline-2 focus:outline-[#FECACA]"
+              className="scroll-mt-24 border border-[#F87171]/60 bg-[#F87171]/10 p-5 text-sm text-[#FECACA] focus:outline-2 focus:outline-[#FECACA]"
             >
               <p id="error-summary-title" className="font-medium text-white">
                 {status.message}
