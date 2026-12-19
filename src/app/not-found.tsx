@@ -21,21 +21,21 @@ export default function NotFound() {
     <section className="band-a">
       <div className="container-x section-pad">
         <div className="max-w-[54rem]">
-          <Logo size="brand" />
-          <p className="dossier-label mt-10 text-blue">§ · Error 404</p>
-          <h1 className="type-page-h1 mt-4 text-titanium-light">Off the flight path.</h1>
-          <p className="type-lead mt-6 max-w-[52ch] text-titanium">
+          <Logo size="footer" />
+          <p className="eyebrow mt-8 text-blue-bright">Error 404</p>
+          <h1 className="type-page-h1 mt-3 text-titanium-light">Off the flight path.</h1>
+          <p className="type-lead mt-4 max-w-[52ch] text-titanium">
             The page you are looking for does not exist or has moved. If you were looking for one of our engine
             programmes or engine control units, we are happy to help directly.
           </p>
-          <div className="mt-8">
+          <div className="mt-6">
             <ButtonLink href="/contact" className="w-full sm:w-auto">
-              Make an enquiry
+              Make an Enquiry
             </ButtonLink>
           </div>
         </div>
 
-        <div className="mt-14 border-b border-white/[0.12]">
+        <div className="mt-10 border-b border-white/[0.12]">
           {destinations.map((d) => (
             <IndexRow
               key={d.index}

@@ -10,6 +10,8 @@ export type Founder = {
   phoneDisplay: string;
   phoneHref: string;
   focus: string;
+  /** Optional real portrait path once supplied (never an AI-generated image). */
+  portrait?: string;
 };
 
 export const founders: Founder[] = [
@@ -25,7 +27,7 @@ export const founders: Founder[] = [
     phoneDisplay: "+91 9835680146",
     phoneHref: "tel:+919835680146",
     focus:
-      "Leading Vector Dynamics Aeroworks Private Limited in India, focused on developing indigenous mini jet propulsion systems and engine control electronics for unmanned aerospace platforms.",
+      "Leading Vector Dynamics Aeroworks Private Limited from Ranchi, India. Focused on developing indigenous mini jet propulsion systems and engine control electronics for unmanned aerospace platforms.",
   },
 ];
 
