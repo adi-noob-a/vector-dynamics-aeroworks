@@ -25,8 +25,7 @@ export const addressLines = [
 /**
  * Canonical origin used for metadata, sitemap, robots and JSON-LD.
  * Order: NEXT_PUBLIC_SITE_URL -> VERCEL_PROJECT_PRODUCTION_URL (production alias on Vercel)
- * -> VERCEL_URL (preview deployments) -> "https://vdaeroworks.com" in production builds. localhost is only used in local development;
- *
+ * -> VERCEL_URL (preview deployments) -> "https://vdaeroworks.com" in production builds.
  */
 function resolveSiteUrl() {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -34,7 +33,6 @@ function resolveSiteUrl() {
   if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL;
   if (process.env.VERCEL_URL) return "https://" + process.env.VERCEL_URL;
   if (process.env.NODE_ENV === "production") {
-    // Production-safe default so canonical, OG, sitemap and robots URLs never emit localhost.
     return "https://vdaeroworks.com";
   }
   return "http://localhost:3000";
@@ -43,9 +41,9 @@ function resolveSiteUrl() {
 export const siteUrl = resolveSiteUrl();
 
 export const mainNav = [
-  { index: "01", href: "/engines", label: "Engines" },
-  { index: "02", href: "/ecu", label: "Engine Control" },
-  { index: "03", href: "/engineering", label: "Engineering" },
-  { index: "04", href: "/about", label: "About" },
-  { index: "05", href: "/about#founders", label: "Founders" },
+  { href: "/engines", label: "Engines" },
+  { href: "/ecu", label: "Engine Control" },
+  { href: "/engineering", label: "Engineering" },
+  { href: "/about", label: "About" },
+  { href: "/about#founders", label: "Founders" },
 ] as const;

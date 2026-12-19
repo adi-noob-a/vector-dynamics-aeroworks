@@ -1,13 +1,11 @@
 import Link from "next/link";
-import { addressLines, company } from "@/lib/site";
-import { DossierRule } from "./dossier-rule";
+import { company } from "@/lib/site";
 import { Logo } from "./logo";
-import { StatusStamp } from "./status-stamp";
 
 const programmeLinks = [
   { href: "/engines", label: "All engines" },
-  { href: "/engines/as-100", label: "AS-100 · 1,000 N class" },
-  { href: "/engines/as-20", label: "AS-20 · 190 N class" },
+  { href: "/engines/as-100", label: "AS-100 · 1,000 N" },
+  { href: "/engines/as-20", label: "AS-20 · 190 N" },
   { href: "/ecu", label: "Engine control units" },
 ];
 
@@ -25,39 +23,29 @@ const legalLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-graphite text-titanium">
-      <DossierRule
-        index="END"
-        label="Vector Dynamics Aeroworks"
-        meta="Ranchi, Jharkhand, India"
-        band="G"
-      />
-
-      <div className="container-x py-16 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+    <footer className="border-t border-white/[0.08] bg-obsidian text-titanium">
+      <div className="container-x py-4 lg:py-6">
+        <div className="grid gap-3 lg:grid-cols-12 lg:gap-6">
           {/* Brand block */}
-          <div className="lg:col-span-4">
+          <div className="flex items-center justify-between gap-4 lg:col-span-3 lg:flex-col lg:items-start lg:justify-start lg:gap-2">
             <Link href="/" aria-label="Vector Dynamics Aeroworks home" className="inline-block">
-              <Logo size="brand" />
+              <Logo size="footer" />
             </Link>
-            <p className="mt-6 max-w-[36ch] text-[0.9375rem] leading-relaxed text-titanium">
-              Indian aerospace propulsion: mini jet engines and engine control systems for unmanned flight.
+            <p className="font-mono text-[0.75rem] tracking-[0.04em] text-ice">
+              Prototype programmes · Ranchi, India
             </p>
-            <div className="mt-6">
-              <StatusStamp label="Prototype programmes · In development" band="G" />
-            </div>
           </div>
 
           {/* Link & contact columns */}
-          <div className="grid grid-cols-2 gap-10 md:grid-cols-4 lg:col-span-8 lg:grid-cols-8 lg:gap-6">
-            <div className="lg:col-span-2">
-              <p className="dossier-label text-ice">Programmes</p>
-              <ul className="mt-4 flex flex-col">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-2 sm:grid-cols-4 lg:col-span-9 lg:grid-cols-12 lg:gap-6">
+            <div className="lg:col-span-3">
+              <p className="eyebrow text-ice">Programmes</p>
+              <ul className="mt-1 flex flex-col">
                 {programmeLinks.map((l) => (
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="inline-flex min-h-11 items-center text-[0.9375rem] text-titanium transition-colors hover:text-titanium-light md:min-h-9"
+                      className="inline-flex min-h-11 items-center text-[0.875rem] text-titanium transition-colors hover:text-titanium-light md:min-h-7"
                     >
                       {l.label}
                     </Link>
@@ -66,14 +54,14 @@ export function Footer() {
               </ul>
             </div>
 
-            <div className="lg:col-span-2">
-              <p className="dossier-label text-ice">Company</p>
-              <ul className="mt-4 flex flex-col">
+            <div className="lg:col-span-3">
+              <p className="eyebrow text-ice">Company</p>
+              <ul className="mt-1 flex flex-col">
                 {companyLinks.map((l) => (
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="inline-flex min-h-11 items-center text-[0.9375rem] text-titanium transition-colors hover:text-titanium-light md:min-h-9"
+                      className="inline-flex min-h-11 items-center text-[0.875rem] text-titanium transition-colors hover:text-titanium-light md:min-h-7"
                     >
                       {l.label}
                     </Link>
@@ -82,14 +70,14 @@ export function Footer() {
               </ul>
             </div>
 
-            <div className="col-span-2 md:col-span-1 lg:col-span-2">
-              <p className="dossier-label text-ice">Legal</p>
-              <ul className="mt-4 flex flex-col">
+            <div className="hidden sm:block lg:col-span-2">
+              <p className="eyebrow text-ice">Legal</p>
+              <ul className="mt-1 flex flex-col">
                 {legalLinks.map((l) => (
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="inline-flex min-h-11 items-center text-[0.9375rem] text-titanium transition-colors hover:text-titanium-light md:min-h-9"
+                      className="inline-flex min-h-11 items-center text-[0.875rem] text-titanium transition-colors hover:text-titanium-light md:min-h-7"
                     >
                       {l.label}
                     </Link>
@@ -98,70 +86,48 @@ export function Footer() {
               </ul>
             </div>
 
-            <div className="col-span-2 md:col-span-1 lg:col-span-2">
-              <p className="dossier-label text-ice">Contact</p>
-              <dl className="mt-4 space-y-4 text-[0.875rem]">
-                <div>
-                  <dt className="font-mono text-[0.6875rem] tracking-[0.12em] text-ice uppercase">
-                    General enquiries
-                  </dt>
-                  <dd className="mt-1">
-                    <a
-                      href={"mailto:" + company.email}
-                      className="inline-flex min-h-11 items-center break-all text-titanium-light underline decoration-white/25 underline-offset-4 hover:text-blue-bright md:min-h-8"
-                    >
-                      {company.email}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-[0.6875rem] tracking-[0.12em] text-ice uppercase">
-                    Founder
-                  </dt>
-                  <dd className="mt-1">
-                    <a
-                      href={"mailto:" + company.founderEmail}
-                      className="inline-flex min-h-11 items-center break-all text-titanium-light underline decoration-white/25 underline-offset-4 hover:text-blue-bright md:min-h-8"
-                    >
-                      {company.founderEmail}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-[0.6875rem] tracking-[0.12em] text-ice uppercase">
-                    Phone
-                  </dt>
-                  <dd className="mt-1">
-                    <a
-                      href={company.phoneHref}
-                      className="inline-flex min-h-11 items-center font-mono text-titanium-light underline decoration-white/25 underline-offset-4 hover:text-blue-bright md:min-h-8"
-                    >
-                      {company.phoneDisplay}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-[0.6875rem] tracking-[0.12em] text-ice uppercase">
-                    Location
-                  </dt>
-                  <dd className="mt-1 text-titanium not-italic">
-                    <address className="not-italic leading-relaxed">
-                      <span className="block text-titanium-light">
-                        {company.address.city}, {company.address.region}, {company.address.country}
-                      </span>
-                      <span className="mt-1 block text-[0.8125rem] text-ice">
-                        {addressLines[0]}, {addressLines[1]}
-                      </span>
-                    </address>
-                  </dd>
-                </div>
-              </dl>
+            <div className="col-span-2 border-t border-white/[0.06] pt-2 sm:col-span-1 sm:border-t-0 sm:pt-0 lg:col-span-4">
+              <p className="eyebrow text-ice">Contact</p>
+              <div className="mt-0.5 flex flex-wrap gap-x-4 font-mono text-[0.8125rem] sm:mt-1 sm:flex-col">
+                <a
+                  href={"mailto:" + company.email}
+                  className="inline-flex min-h-11 items-center break-all text-titanium-light transition-colors hover:text-blue-bright md:min-h-7"
+                >
+                  {company.email}
+                </a>
+                <a
+                  href={"mailto:" + company.founderEmail}
+                  className="inline-flex min-h-11 items-center break-all text-titanium transition-colors hover:text-blue-bright md:min-h-7"
+                >
+                  {company.founderEmail}
+                </a>
+                <a
+                  href={company.phoneHref}
+                  className="inline-flex min-h-11 items-center text-titanium transition-colors hover:text-blue-bright md:min-h-7"
+                >
+                  {company.phoneDisplay}
+                </a>
+                <p className="hidden font-sans text-[0.8125rem] text-ice sm:mt-0.5 sm:block">
+                  {company.address.city}, {company.address.region}, {company.address.country}
+                </p>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Bottom legal strip */}
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/[0.12] pt-6 font-mono text-[0.75rem] leading-relaxed text-ice md:flex-row md:items-center md:justify-between">
+        <div className="mt-2.5 flex flex-col gap-1 border-t border-white/[0.08] pt-2.5 font-mono text-[0.75rem] leading-snug text-ice md:mt-4 md:flex-row md:items-center md:justify-between md:pt-3">
+          <div className="flex flex-wrap items-center gap-x-4 sm:hidden">
+            {legalLinks.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="inline-flex min-h-11 items-center text-titanium transition-colors hover:text-titanium-light"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </div>
           <p>© 2026 {company.legalName}. Registered in India.</p>
           <p>All engine programmes are prototypes in development. All imagery is illustrative.</p>
         </div>

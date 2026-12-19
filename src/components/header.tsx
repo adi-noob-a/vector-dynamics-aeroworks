@@ -8,7 +8,7 @@ import { Logo } from "./logo";
 
 const mobileNav = [
   ...mainNav,
-  { index: "06", href: "/contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export function Header() {
@@ -23,7 +23,6 @@ export function Header() {
   const drawerRef = useRef<HTMLDivElement>(null);
   const prevOpen = useRef(false);
 
-  // Body scroll lock, Esc close, focus trap, and focus restoration
   useEffect(() => {
     if (!open) {
       if (prevOpen.current) {
@@ -72,7 +71,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-midnight">
+    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-obsidian/95 backdrop-blur-sm">
       <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-[72px]">
         <Link
           href="/"
@@ -94,11 +93,10 @@ export function Header() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={
-                    "group relative inline-flex min-h-11 items-center gap-2 font-mono text-[0.8125rem] font-medium tracking-[0.10em] uppercase transition-colors duration-200 " +
+                    "group relative inline-flex min-h-11 items-center font-mono text-[0.8125rem] font-medium tracking-[0.10em] uppercase transition-colors duration-200 " +
                     (active ? "text-titanium-light" : "text-titanium hover:text-titanium-light")
                   }
                 >
-                  <span className={active ? "text-blue" : "text-ice"}>{item.index}</span>
                   <span>{item.label}</span>
                   <span
                     aria-hidden="true"
@@ -174,10 +172,10 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          className="fixed inset-x-0 top-16 bottom-0 z-50 flex flex-col overflow-y-auto border-t border-white/[0.08] bg-midnight lg:hidden"
+          className="fixed inset-x-0 top-16 bottom-0 z-50 flex flex-col overflow-y-auto border-t border-white/[0.08] bg-obsidian lg:hidden"
         >
           <div className="container-x flex flex-1 flex-col py-6">
-            <p className="dossier-label border-b border-white/[0.08] pb-3 text-ice">MENU · VDA</p>
+            <p className="eyebrow border-b border-white/[0.08] pb-3 text-ice">Navigation</p>
 
             <nav aria-label="Mobile" className="flex flex-col">
               {mobileNav.map((item) => {
@@ -188,11 +186,16 @@ export function Header() {
                     href={item.href}
                     onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
-                    className="flex min-h-16 items-center gap-4 border-b border-white/[0.08] text-titanium-light transition-colors hover:bg-white/[0.03]"
+                    className={
+                      "flex min-h-14 items-center justify-between border-b border-white/[0.08] transition-colors hover:bg-white/[0.03] " +
+                      (active ? "text-blue-bright" : "text-titanium-light")
+                    }
                   >
-                    <span className="mono-index w-8 shrink-0 text-blue">{item.index}</span>
-                    <span className="text-[1.625rem] leading-none font-medium tracking-[-0.02em]">
+                    <span className="text-[1.375rem] leading-none font-medium tracking-[-0.02em]">
                       {item.label}
+                    </span>
+                    <span aria-hidden="true" className="font-mono text-sm text-ice">
+                      →
                     </span>
                   </Link>
                 );
@@ -212,13 +215,13 @@ export function Header() {
               <div className="mt-5 flex flex-col">
                 <a
                   href={"mailto:" + company.email}
-                  className="flex min-h-11 items-center font-mono text-[0.8125rem] text-titanium-light underline decoration-white/25 underline-offset-4 hover:text-blue-bright"
+                  className="flex min-h-11 items-center font-mono text-[0.8125rem] text-titanium-light hover:text-blue-bright"
                 >
                   {company.email}
                 </a>
                 <a
                   href={company.phoneHref}
-                  className="flex min-h-11 items-center font-mono text-[0.8125rem] text-titanium-light underline decoration-white/25 underline-offset-4 hover:text-blue-bright"
+                  className="flex min-h-11 items-center font-mono text-[0.8125rem] text-titanium-light hover:text-blue-bright"
                 >
                   {company.phoneDisplay}
                 </a>

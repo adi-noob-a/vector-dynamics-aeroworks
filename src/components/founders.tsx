@@ -1,134 +1,67 @@
+import Image from "next/image";
 import Link from "next/link";
-import { founders, generalEnquiryEmail, type Founder } from "@/lib/founders";
-import { MonogramAkj } from "./monogram-akj";
-import { Arrow, ButtonLink } from "./ui";
+import { founders, type Founder } from "@/lib/founders";
+import { Arrow } from "./ui";
 
-const linkLightCls =
-  "text-ink underline decoration-[rgba(10,18,34,0.35)] underline-offset-4 transition-colors hover:text-blue-deep hover:decoration-blue-deep";
-
-export function FoundersPreview() {
-  const single = founders.length === 1;
-  const visible = founders.slice(0, 2);
+function PortraitFrame({ founder }: { founder: Founder }) {
+  if (founder.portrait) {
+    return (
+      <div className="relative aspect-[4/5] w-full max-w-[180px] overflow-hidden rounded-sm border border-white/10 bg-surface md:max-w-[210px]">
+        <Image
+          src={founder.portrait}
+          alt={founder.name + ", " + founder.role + " of " + founder.organisation}
+          fill
+          sizes="(min-width: 768px) 210px, 180px"
+          className="object-cover object-top"
+        />
+      </div>
+    );
+  }
 
   return (
-    <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-      {/* Rail */}
-      <div className="lg:col-span-3">
-        <p className="dossier-label text-ink-secondary">Leadership</p>
-        <h2 className="type-h2 mt-3 text-ink">Founders</h2>
-      </div>
-
-      {/* Content */}
-      <div className="lg:col-span-9">
-        {single ? (
-          <FounderPreviewSingle founder={visible[0]} />
-        ) : (
-          <div className="grid gap-10 md:grid-cols-2">
-            {visible.map((f) => (
-              <div key={f.id} className="border-t border-[rgba(10,18,34,0.14)] pt-6">
-                <div className="max-w-[240px]">
-                  <MonogramAkj
-                    monogram={f.monogram}
-                    index={f.index}
-                    name={f.name}
-                    role={f.role}
-                    location={f.location.replaceAll(", ", " · ")}
-                    tone="light"
-                  />
-                </div>
-                <div className="mt-6">
-                  <p className="dossier-label text-ink-secondary">
-                    <span className="text-blue-deep">{f.index}</span> · {f.role}
-                  </p>
-                  <h3 className="type-founder mt-2 text-ink">{f.name}</h3>
-                  <p className="mt-2 text-base text-ink-secondary">{f.organisation}</p>
-                  <p className="mt-4 text-base leading-relaxed text-ink">{f.focus}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+    <div
+      role="img"
+      aria-label={founder.name + " portrait placeholder"}
+      className="flex aspect-[4/5] w-full max-w-[170px] flex-col items-center justify-center rounded-sm border border-white/10 bg-surface md:max-w-[210px]"
+    >
+      <svg
+        viewBox="0 0 64 64"
+        fill="none"
+        aria-hidden="true"
+        className="h-14 w-14 text-white/[0.16]"
+      >
+        <circle cx="32" cy="23" r="10" stroke="currentColor" strokeWidth="1.5" />
+        <path
+          d="M14 54c1.8-9.5 8.8-15 18-15s16.2 5.5 18 15"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
     </div>
   );
 }
 
-function FounderPreviewSingle({ founder }: { founder: Founder }) {
+function MailIcon() {
   return (
-    <div className="grid gap-8 md:grid-cols-12 md:items-start">
-      <div className="md:col-span-5 lg:col-span-5">
-        <div className="max-w-[280px] lg:max-w-[320px]">
-          <MonogramAkj
-            monogram={founder.monogram}
-            index={founder.index}
-            name={founder.name}
-            role={founder.role}
-            location={founder.location.replaceAll(", ", " · ")}
-            tone="light"
-          />
-          <p className="mt-3 font-mono text-[0.8125rem] text-ink-secondary">
-            FIG. F-{founder.index} · Founder monogram
-          </p>
-        </div>
-      </div>
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-ice">
+      <rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.25" stroke="currentColor" strokeWidth="1.25" />
+      <path d="M2.5 4.25L8 8.5l5.5-4.25" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
-      <div className="md:col-span-7 lg:col-span-7">
-        <div className="flex items-center justify-between border-b border-[rgba(10,18,34,0.14)] pb-3">
-          <span className="mono-index text-blue-deep">{founder.index}</span>
-          <span className="dossier-label text-ink-secondary">{founder.role}</span>
-        </div>
-
-        <h3 className="type-founder mt-5 text-ink">{founder.name}</h3>
-        <p className="type-lead mt-2 text-ink">
-          {founder.role}, {founder.organisation}
-        </p>
-
-        <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="dossier-label text-ink-secondary">Location</span>
-          <span className="text-base text-ink">{founder.location}</span>
-        </p>
-
-        <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-ink">
-          {founder.focus}
-        </p>
-
-        {/* Contact links */}
-        <div className="mt-6 flex flex-col border-t border-[rgba(10,18,34,0.14)] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:pt-4">
-          <a
-            href={"mailto:" + founder.email}
-            className={
-              "flex min-h-12 items-center border-b border-[rgba(10,18,34,0.14)] font-mono text-[0.875rem] sm:min-h-11 sm:border-b-0 " +
-              linkLightCls
-            }
-          >
-            {founder.email}
-          </a>
-          <a
-            href={founder.phoneHref}
-            className={
-              "flex min-h-12 items-center border-b border-[rgba(10,18,34,0.14)] font-mono text-[0.875rem] sm:min-h-11 sm:border-b-0 " +
-              linkLightCls
-            }
-          >
-            {founder.phoneDisplay}
-          </a>
-        </div>
-
-        {/* Actions */}
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
-          <Link
-            href="/about#founders"
-            className={"group inline-flex min-h-11 items-center gap-2 text-base font-medium " + linkLightCls}
-          >
-            <span>Meet the founders</span>
-            <Arrow />
-          </Link>
-          <ButtonLink href="/contact" variant="secondary-light" className="w-full sm:w-auto">
-            Make an enquiry
-          </ButtonLink>
-        </div>
-      </div>
-    </div>
+function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-ice">
+      <path
+        d="M3.5 2.5h2.6l1.1 3-1.5 1.1a9.2 9.2 0 0 0 3.7 3.7l1.1-1.5 3 1.1v2.6a1.25 1.25 0 0 1-1.35 1.25C6.8 13.35 2.65 9.2 2.25 3.85A1.25 1.25 0 0 1 3.5 2.5Z"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
@@ -137,145 +70,77 @@ export function FoundersSpread() {
 
   return (
     <div>
-      <div className="max-w-[56ch]">
-        <h2 className="type-h2 text-ink">Founders</h2>
-        <p className="type-lead mt-4 text-ink-secondary">
+      <div className="max-w-[46rem]">
+        <h2 className="type-h2 text-titanium-light">Founders</h2>
+        <p className="mt-1.5 text-[0.9375rem] text-titanium">
           The people leading Vector Dynamics Aeroworks Private Limited.
         </p>
       </div>
 
-      {single ? (
-        <FounderSpreadSingle founder={founders[0]} />
-      ) : (
-        <div className="mt-12 grid gap-12 border-t border-[rgba(10,18,34,0.14)] pt-10 md:grid-cols-2">
-          {founders.map((f) => (
-            <article key={f.id}>
-              <div className="max-w-[360px]">
-                <MonogramAkj
-                  monogram={f.monogram}
-                  index={f.index}
-                  name={f.name}
-                  role={f.role}
-                  location={f.location.replaceAll(", ", " · ")}
-                  tone="light"
-                />
-                <p className="mt-3 font-mono text-[0.8125rem] text-ink-secondary">
-                  FIG. F-{f.index} · Founder monogram
+      <div className="mt-5 grid gap-6 md:grid-cols-2">
+        {founders.map((founder) => (
+          <article
+            key={founder.id}
+            className={
+              "rounded-sm border border-white/10 bg-graphite-card p-5 md:p-6 " +
+              (single ? "md:col-span-2" : "")
+            }
+          >
+            <div
+              className={
+                single
+                  ? "grid gap-5 md:grid-cols-[210px_1fr] md:items-center md:gap-7"
+                  : "flex flex-col gap-5"
+              }
+            >
+              <PortraitFrame founder={founder} />
+
+              <div className="flex flex-col">
+                <h3 className="type-founder text-titanium-light">{founder.name}</h3>
+                <p className="mt-1 text-[0.9375rem] font-medium text-titanium">
+                  {founder.role}, {founder.organisation}
                 </p>
-              </div>
-              <div className="mt-6">
-                <div className="flex items-center justify-between border-b border-[rgba(10,18,34,0.14)] pb-3">
-                  <span className="mono-index text-blue-deep">{f.index}</span>
-                  <span className="dossier-label text-ink-secondary">{f.role}</span>
+                <p className="mt-1 font-mono text-[0.75rem] tracking-[0.12em] text-ice uppercase">
+                  {founder.location}
+                </p>
+
+                <p className="mt-3.5 max-w-[58ch] text-[0.9375rem] leading-relaxed text-titanium">
+                  {founder.focus}
+                </p>
+
+                <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={"mailto:" + founder.email}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 font-mono text-[0.8125rem] text-titanium-light transition-colors hover:border-white/40 hover:bg-white/[0.08]"
+                  >
+                    <MailIcon />
+                    <span>{founder.email}</span>
+                  </a>
+                  <a
+                    href={founder.phoneHref}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 font-mono text-[0.8125rem] text-titanium-light transition-colors hover:border-white/40 hover:bg-white/[0.08]"
+                  >
+                    <PhoneIcon />
+                    <span>{founder.phoneDisplay}</span>
+                  </a>
+                  <Link
+                    href="/contact"
+                    className="group inline-flex min-h-11 items-center gap-1.5 rounded-full border border-blue/40 bg-blue-deep/20 px-4 text-[0.875rem] font-medium text-titanium-light transition-colors hover:border-blue-bright hover:bg-blue-deep/35"
+                  >
+                    <span>Make an Enquiry</span>
+                    <Arrow />
+                  </Link>
                 </div>
-                <h3 className="type-founder mt-5 text-ink">{f.name}</h3>
-                <p className="type-lead mt-2 text-ink">
-                  {f.role}, {f.organisation}
-                </p>
-                <p className="mt-5 text-base leading-relaxed text-ink">{f.focus}</p>
               </div>
-            </article>
-          ))}
-        </div>
-      )}
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   );
 }
 
-function FounderSpreadSingle({ founder }: { founder: Founder }) {
-  const details = [
-    { key: "Role", value: founder.role, href: null as string | null, mono: false },
-    { key: "Organisation", value: founder.organisation, href: null as string | null, mono: false },
-    { key: "Location", value: founder.location, href: null as string | null, mono: false },
-    { key: "Direct email", value: founder.email, href: "mailto:" + founder.email, mono: true },
-    { key: "Phone", value: founder.phoneDisplay, href: founder.phoneHref, mono: true },
-    {
-      key: "General enquiries",
-      value: generalEnquiryEmail,
-      href: "mailto:" + generalEnquiryEmail,
-      mono: true,
-    },
-  ];
-
-  return (
-    <article className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-      {/* Cols 1-5: Monogram plate */}
-      <div className="lg:col-span-5">
-        <div className="max-w-[350px] lg:max-w-[400px]">
-          <MonogramAkj
-            monogram={founder.monogram}
-            index={founder.index}
-            name={founder.name}
-            role={founder.role}
-            location={founder.location.replaceAll(", ", " · ")}
-            tone="light"
-          />
-          <p className="mt-3 font-mono text-[0.8125rem] text-ink-secondary">
-            FIG. F-{founder.index} · Founder monogram
-          </p>
-        </div>
-      </div>
-
-      {/* Cols 6-12: Dossier entry */}
-      <div className="lg:col-span-7">
-        <div className="flex items-center justify-between border-b border-[rgba(10,18,34,0.14)] pb-3">
-          <span className="mono-index text-blue-deep">{founder.index}</span>
-          <span className="dossier-label text-ink-secondary">{founder.role}</span>
-        </div>
-
-        <h3 className="type-founder mt-6 text-ink">{founder.name}</h3>
-        <p className="type-lead mt-2 text-ink">
-          {founder.role}, {founder.organisation}
-        </p>
-
-        <div className="mt-6 border-t border-[rgba(10,18,34,0.14)] pt-6">
-          <p className="dossier-label text-ink-secondary">Focus</p>
-          <p className="mt-3 max-w-[62ch] text-[1.0625rem] leading-relaxed text-ink">
-            {founder.focus}
-          </p>
-        </div>
-
-        <dl className="mt-6 divide-y divide-[rgba(10,18,34,0.14)] border-y border-[rgba(10,18,34,0.14)]">
-          {details.map((row) => (
-            <div key={row.key} className="grid gap-1 py-3.5 sm:grid-cols-[160px_1fr] sm:items-baseline sm:gap-4">
-              <dt className="dossier-label text-ink-secondary">{row.key}</dt>
-              <dd className={"text-base text-ink " + (row.mono ? "font-mono text-[0.9375rem]" : "")}>
-                {row.href ? (
-                  <a href={row.href} className={"inline-flex min-h-11 items-center sm:min-h-8 " + linkLightCls}>
-                    {row.value}
-                  </a>
-                ) : (
-                  row.value
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-          <ButtonLink href={"mailto:" + founder.email} external className="w-full sm:w-auto">
-            Email Aditya
-          </ButtonLink>
-          <ButtonLink
-            href={founder.phoneHref}
-            external
-            variant="secondary-light"
-            className="w-full sm:w-auto"
-          >
-            Call {founder.phoneDisplay}
-          </ButtonLink>
-          <Link
-            href="/contact"
-            className={
-              "group inline-flex min-h-11 items-center gap-2 px-1 text-base font-medium sm:ml-2 " +
-              linkLightCls
-            }
-          >
-            <span>Make a B2B enquiry</span>
-            <Arrow />
-          </Link>
-        </div>
-      </div>
-    </article>
-  );
+/** Kept as an unused export for backwards compatibility; not rendered on Home. */
+export function FoundersPreview() {
+  return <FoundersSpread />;
 }

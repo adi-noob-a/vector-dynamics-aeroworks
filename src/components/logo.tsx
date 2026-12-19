@@ -10,12 +10,14 @@ export function Logo({
   size = "header",
 }: {
   className?: string;
-  size?: "header" | "brand";
+  size?: "header" | "brand" | "footer";
 }) {
   const dims =
     size === "brand"
-      ? "h-28 w-auto"
-      : "h-[57px] w-auto lg:h-[58px]";
+      ? "h-24 w-auto"
+      : size === "footer"
+        ? "h-14 w-auto"
+        : "h-[57px] w-auto lg:h-[58px]";
   return (
     <Image
       unoptimized
