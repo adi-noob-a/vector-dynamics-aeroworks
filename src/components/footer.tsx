@@ -11,6 +11,7 @@ const programmeLinks = [
 
 const companyLinks = [
   { href: "/engineering", label: "Engineering" },
+  { href: "/partners", label: "Partners" },
   { href: "/about", label: "About us" },
   { href: "/about#founders", label: "Founders" },
   { href: "/contact", label: "Contact" },

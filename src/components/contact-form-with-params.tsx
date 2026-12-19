@@ -2,14 +2,16 @@
 
 import { useSearchParams } from "next/navigation";
 import { ContactForm } from "./contact-form";
-import { productParamMap } from "@/lib/enquiry";
+import { productParamMap, typeParamMap } from "@/lib/enquiry";
 
 export function ContactFormWithParams() {
   const params = useSearchParams();
-  const preset = productParamMap[params.get("product") ?? ""];
+  const typeParam = (params.get("type") ?? "").toLowerCase();
+  const productParam = (params.get("product") ?? "").toLowerCase();
+  const preset = typeParamMap[typeParam] ?? productParamMap[productParam];
   return (
     <ContactForm
-      key={preset ? preset.product : "none"}
+      key={preset ? preset.enquiryType + ":" + preset.product : "none"}
       defaultEnquiryType={preset?.enquiryType}
       defaultProduct={preset?.product}
     />
