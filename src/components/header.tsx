@@ -71,7 +71,8 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-obsidian/95 backdrop-blur-sm">
+    <>
+      <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-obsidian/95 backdrop-blur-sm">
       <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-[72px]">
         <Link
           href="/"
@@ -163,8 +164,9 @@ export function Header() {
           </button>
         </div>
       </div>
+      </header>
 
-      {/* Mobile full-screen drawer */}
+      {/* Mobile full-screen drawer — sibling outside <header> so backdrop-blur-sm does not trap fixed positioning */}
       {open ? (
         <div
           id="mobile-nav-drawer"
@@ -172,7 +174,7 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          className="fixed inset-x-0 top-16 bottom-0 z-50 flex flex-col overflow-y-auto border-t border-white/[0.08] bg-obsidian lg:hidden"
+          className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col overflow-y-auto border-t border-white/[0.08] bg-obsidian lg:hidden"
         >
           <div className="container-x flex flex-1 flex-col py-6">
             <p className="eyebrow border-b border-white/[0.08] pb-3 text-ice">Navigation</p>
@@ -233,6 +235,6 @@ export function Header() {
           </div>
         </div>
       ) : null}
-    </header>
+    </>
   );
 }
